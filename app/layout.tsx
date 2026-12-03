@@ -1,4 +1,4 @@
-import { BackToShopBar, ShopClickTracker, ShopHeaderLink } from "@/components/ShopChrome";
+import { ShopClickTracker, ShopHeaderLink } from "@/components/ShopChrome";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { slimNav, type SlimNavGroup } from "@/lib/content";
@@ -182,8 +182,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <SearchBar />
           </div>
         </header>
-
-        <BackToShopBar />
         <ShopClickTracker />
 
         <div className="mx-auto flex max-w-6xl gap-8 px-4 py-6 md:py-8">

@@ -345,13 +345,3 @@ button {
     transition-duration: 0.001ms !important;
   }
 }
-
-/* ─── Same-page jump: show where the reader landed (task cards on device pages) */
-@keyframes pl-target-flash {
-  from { background-color: theme("colors.hl"); }
-  to { background-color: transparent; }
-}
-.prose-pl h2:target,
-.prose-pl h3:target {
-  animation: pl-target-flash 1.6s ease-out 1;
-}

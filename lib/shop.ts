@@ -79,3 +79,19 @@ export const DEVICE_SHOP: Record<string, DeviceShopInfo> = {
   },
   orbita: { name: "Orbita", product: `${SHOP_URL}/products/orbita`, boxAnchor: "orbita" },
 };
+
+/**
+ * Shop product handle → the Help device pages of that product. A bundle lists
+ * its devices. A product that is not here (accessories, sets of everything)
+ * gets no device line on the Help home.
+ */
+export const SHOP_PRODUCT_DEVICES: Record<string, string[]> = {
+  touchme: ["touchme"],
+  playtron: ["playtron"],
+  biotron: ["biotron"],
+  orbita: ["orbita"],
+  "biotron-starter-kit": ["biotron"],
+  "black-biotron-starter-kit": ["biotron"],
+  "playtron-touchme-bundle": ["touchme", "playtron"],
+  "black-playtron-touchme-bundle": ["touchme", "playtron"],
+};

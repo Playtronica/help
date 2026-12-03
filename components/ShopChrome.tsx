@@ -2,25 +2,31 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { canonicalPath, langFromPath, localizedPath } from "@/lib/i18n";
-import { DEVICE_SHOP, SHOP_HOST, SHOP_URL, withHelpUtm } from "@/lib/shop";
+import { langFromPath, localizedPath } from "@/lib/i18n";
+import { DEVICE_SHOP, SHOP_HOST, SHOP_PRODUCT_DEVICES, SHOP_URL, withHelpUtm } from "@/lib/shop";
 
 /**
- * The way back to the shop.
+ * What a visitor from the shop sees.
  *
- * A visitor who arrives from shop.playtronica.com (document.referrer) is a
- * buyer with a question: they get one filled bar "Back to <product> in the
- * shop" and the buyer's links. Everyone else gets the owner's view. The two
- * are never shown together, and a screen has one filled button.
+ * Help opens from the shop in a new tab, so nobody needs a "back" button.
+ * What they need is their own device: a visitor who came from a product page
+ * gets one line with that device's pages, instead of the general home.
  */
 
-const STORAGE_KEY = "pl-shop-return";
+const STORAGE_KEY = "pl-shop-visit";
 const LINK = "text-accent hover:underline";
+const HANDLE = /^[a-z0-9][a-z0-9-]{0,80}$/;
 
-type ShopReturn = { href: string; label: string };
+/** `devices` — Help device slugs of the product page the visitor came from. */
+type ShopVisit = { devices: string[] };
 
-/** Build the return target from a referrer. Only shop.playtronica.com counts. */
-export function shopReturnFromReferrer(referrer: string): ShopReturn | null {
+/** "" = from the shop, product unknown; "<handle>" = from that product page. */
+function visitFromHandle(handle: string): ShopVisit {
+  return { devices: SHOP_PRODUCT_DEVICES[handle] || [] };
+}
+
+/** Product handle from a shop referrer; "" for any other shop page; null if not the shop. */
+export function shopHandleFromReferrer(referrer: string): string | null {
   let u: URL;
   try {
     u = new URL(referrer);
@@ -28,21 +34,8 @@ export function shopReturnFromReferrer(referrer: string): ShopReturn | null {
     return null;
   }
   if (u.protocol !== "https:" || u.hostname !== SHOP_HOST) return null;
-  // Path only: the query of a shop URL can carry tokens we must not copy.
-  const path = u.pathname;
-  const product = path.match(/\/products\/([^/]+)\/?$/);
-  if (product) {
-    const handle = decodeURIComponent(product[1]);
-    const known = Object.values(DEVICE_SHOP).find((d) => d.product.endsWith(`/products/${handle}`));
-    return {
-      href: `${SHOP_URL}${path}`,
-      label: known ? `Back to ${known.name} in the shop` : "Back to the product in the shop",
-    };
-  }
-  if (/\/(cart|checkouts?)(\/|$)/.test(path)) {
-    return { href: `${SHOP_URL}/cart`, label: "Back to your cart" };
-  }
-  return { href: `${SHOP_URL}${path}`, label: "Back to the shop" };
+  const handle = u.pathname.match(/\/products\/([^/]+)\/?$/)?.[1] || "";
+  return HANDLE.test(handle) ? handle : "";
 }
 
 /**
@@ -50,31 +43,30 @@ export function shopReturnFromReferrer(referrer: string): ShopReturn | null {
  * Browsers send only the origin as the cross-origin referrer, so without this
  * parameter (set by the shop theme) we know "from the shop", not which product.
  */
-function shopReturnFromQuery(search: string): ShopReturn | null {
+function shopHandleFromQuery(search: string): string | null {
   const handle = new URLSearchParams(search).get("from");
-  if (!handle || !/^[a-z0-9][a-z0-9-]{0,80}$/.test(handle)) return null;
-  return shopReturnFromReferrer(`${SHOP_URL}/products/${handle}`);
+  return handle && HANDLE.test(handle) ? handle : null;
 }
 
-/** Where the visitor came from in the shop, or null. Kept for the browser tab. */
-function useShopReturn(): ShopReturn | null {
-  const [target, setTarget] = useState<ShopReturn | null>(null);
+/** The visit from the shop, or null. Kept for the browser tab. */
+function useShopVisit(): ShopVisit | null {
+  const [visit, setVisit] = useState<ShopVisit | null>(null);
   useEffect(() => {
-    let found: ShopReturn | null = null;
+    let handle: string | null = null;
     try {
-      found = shopReturnFromQuery(window.location.search) || shopReturnFromReferrer(document.referrer);
-      if (found) {
-        sessionStorage.setItem(STORAGE_KEY, found.href);
+      handle = shopHandleFromQuery(window.location.search) ?? shopHandleFromReferrer(document.referrer);
+      if (handle !== null) {
+        sessionStorage.setItem(STORAGE_KEY, handle);
       } else {
-        // Rebuild from the stored address: never trust a stored label.
-        found = shopReturnFromReferrer(sessionStorage.getItem(STORAGE_KEY) || "");
+        const stored = sessionStorage.getItem(STORAGE_KEY);
+        if (stored !== null && (stored === "" || HANDLE.test(stored))) handle = stored;
       }
     } catch {
       // Storage blocked — the buyer's view shows on the landing page only.
     }
-    setTarget(found);
+    setVisit(handle === null ? null : visitFromHandle(handle));
   }, []);
-  return target;
+  return visit;
 }
 
 /** Quiet "Shop" link in the header (desktop). */
@@ -91,41 +83,24 @@ export function ShopHeaderLink() {
   );
 }
 
-/** The one filled element for a visitor who came from the shop. */
-export function BackToShopBar() {
-  const pathname = usePathname() || "/";
-  let target = useShopReturn();
-  if (!target) return null;
-  // The shop told us only "from the shop". On a device page, that device is the product.
-  const device = DEVICE_SHOP[canonicalPath(pathname).match(/^\/devices\/([^/]+)\/?$/)?.[1] || ""];
-  if (device && target.href === `${SHOP_URL}/`) {
-    target = { href: device.product, label: `Back to ${device.name} in the shop` };
-  }
-  return (
-    <a
-      href={withHelpUtm(target.href, pathname)}
-      data-shop-placement="back-bar"
-      className="block bg-ink px-4 py-3 text-[15px] font-bold text-bg hover:bg-accent"
-    >
-      <span className="mx-auto block max-w-6xl">← {target.label}</span>
-    </a>
-  );
-}
-
 /**
- * Home, under the headline. From the shop: the answers a buyer needs before
- * paying, as one line of links. Otherwise: `owner` (the owner shortcuts).
+ * Home, under the headline.
+ *  - from a product page in the shop: one line with that device's pages
+ *    (for a bundle — the devices in it), then delivery and returns;
+ *  - from the shop, product unknown: the answers a buyer needs before paying;
+ *  - everyone else: `owner` (the owner shortcuts).
  */
 export function HomeIntro({ owner }: { owner: React.ReactNode }) {
   const pathname = usePathname() || "/";
   const lp = (path: string) => localizedPath(langFromPath(pathname), path);
-  const fromShop = useShopReturn() !== null;
+  const visit = useShopVisit();
+  const strong = `${LINK} font-semibold`;
   const compare = (
-    <Link href={lp("/devices/compare/")} className={`${LINK} font-semibold`}>
+    <Link href={lp("/devices/compare/")} className={strong}>
       Compare devices →
     </Link>
   );
-  if (!fromShop) {
+  if (!visit) {
     return (
       <>
         {owner}
@@ -135,48 +110,78 @@ export function HomeIntro({ owner }: { owner: React.ReactNode }) {
       </>
     );
   }
+  const devices = visit.devices.map((slug) => ({ slug, ...DEVICE_SHOP[slug] })).filter((d) => d.name);
+  const one = devices.length === 1 ? devices[0] : null;
+  const delivery = (
+    <>
+      <Link href={lp("/orders/shipping-delivery/")} className={strong}>Delivery</Link>
+      {" · "}
+      <Link href={lp("/orders/returns-refunds/")} className={strong}>Returns</Link>
+    </>
+  );
+  if (devices.length === 0) {
+    return (
+      <div className="mt-5 space-y-2 text-[16px] leading-relaxed">
+        <p>
+          <span className="text-ink-soft">Before you pay:</span> {delivery}
+          {" · "}
+          <Link href={lp("/software/mobile/")} className={strong}>Phone</Link>
+          {" · "}
+          <Link href={lp("/getting-started/whats-in-the-box/")} className={strong}>In the box</Link>
+        </p>
+        <p>
+          <span className="text-ink-soft">Not sure which device?</span> {compare}
+        </p>
+      </div>
+    );
+  }
   return (
-    <div className="mt-5 space-y-2 text-[16px] leading-relaxed">
+    <div className="mt-5 space-y-2 text-[16px] leading-relaxed" data-shop-visit={visit.devices.join(" ")}>
       <p>
-        <span className="text-ink-soft">Before you pay:</span>{" "}
-        <Link href={lp("/orders/shipping-delivery/")} className={`${LINK} font-semibold`}>Delivery</Link>
+        <span className="font-bold">{one ? `${one.name}:` : "Your bundle:"}</span>{" "}
+        {devices.map((d) => (
+          <span key={d.slug}>
+            <Link href={lp(`/devices/${d.slug}/`)} className={strong}>
+              {one ? "Guide" : `${d.name} guide`}
+            </Link>
+            {" · "}
+          </span>
+        ))}
+        <Link
+          href={`${lp("/getting-started/whats-in-the-box/")}${one ? `#${one.boxAnchor}` : ""}`}
+          className={strong}
+        >
+          In the box
+        </Link>
         {" · "}
-        <Link href={lp("/orders/returns-refunds/")} className={`${LINK} font-semibold`}>Returns</Link>
+        <Link href={lp("/software/mobile/")} className={strong}>Works with my phone?</Link>
         {" · "}
-        <Link href={lp("/software/mobile/")} className={`${LINK} font-semibold`}>Phone</Link>
-        {" · "}
-        <Link href={lp("/getting-started/whats-in-the-box/")} className={`${LINK} font-semibold`}>In the box</Link>
+        <Link href={lp("/devices/compare/")} className={strong}>Compare</Link>
       </p>
       <p>
-        <span className="text-ink-soft">Not sure which device?</span> {compare}
+        <span className="text-ink-soft">Before you pay:</span> {delivery}
       </p>
     </div>
   );
 }
 
-/**
- * One line at the top of a main device page. From the shop the back bar is
- * the button, so the line is links only; otherwise it carries the one shop
- * button of the screen.
- */
+/** One line at the top of a main device page: the shop button and two or three links. */
 export function DeviceShopLine({ slug }: { slug: string }) {
   const pathname = usePathname() || "/";
   const lp = (path: string) => localizedPath(langFromPath(pathname), path);
-  const fromShop = useShopReturn() !== null;
+  const fromShop = useShopVisit() !== null;
   const d = DEVICE_SHOP[slug];
   if (!d) return null;
   const helpPath = `/devices/${slug}/`;
   return (
     <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px]" data-pagefind-ignore>
-      {!fromShop && (
-        <a
-          href={withHelpUtm(d.product, helpPath)}
-          data-shop-placement="device-line"
-          className="inline-flex min-h-[44px] items-center whitespace-nowrap bg-ink px-4 py-2 font-mono text-[13px] uppercase tracking-[0.06em] text-white hover:bg-accent"
-        >
-          See {d.name} in the shop →
-        </a>
-      )}
+      <a
+        href={withHelpUtm(d.product, helpPath)}
+        data-shop-placement="device-line"
+        className="inline-flex min-h-[44px] items-center whitespace-nowrap bg-ink px-4 py-2 font-mono text-[13px] uppercase tracking-[0.06em] text-white hover:bg-accent"
+      >
+        See {d.name} in the shop →
+      </a>
       <span>
         <Link href={`${lp("/getting-started/whats-in-the-box/")}#${d.boxAnchor}`} className={LINK}>
           In the box
