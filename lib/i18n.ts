@@ -98,14 +98,22 @@ export function isStaticAssetPath(href: string): boolean {
  * Rewrite internal links inside rendered article HTML so they keep the reader
  * in their language. `href="/devices/biotron/"` becomes `href="/de/devices/..."`.
  * External links (https:, mailto:), in-page anchors (#...), links that already
- * carry a language prefix, and links to static files are left alone.
+ * carry a language prefix, links to static files, and links to pages that
+ * exist in English only are left alone.
  */
-export function localizeInternalLinks(html: string, lang: Lang): string {
+export function localizeInternalLinks(
+  html: string,
+  lang: Lang,
+  /** Returns false for a page that exists in English only (no `/de/…` twin),
+   *  e.g. `/education/quote/`. Receives the path without query or hash. */
+  hasTranslation: (path: string) => boolean = () => true,
+): string {
   if (lang === DEFAULT_LANG) return html;
   return html.replace(/href="(\/[^"]*)"/g, (match, href: string) => {
     if (href.startsWith("//")) return match; // protocol-relative — external
     if (langFromPath(href) !== DEFAULT_LANG) return match; // already prefixed
     if (isStaticAssetPath(href)) return match; // public/ file — root only
+    if (!hasTranslation(href.split(/[?#]/)[0])) return match; // English-only page
     return `href="/${lang}${href}"`;
   });
 }

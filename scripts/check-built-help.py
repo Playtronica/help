@@ -98,21 +98,41 @@ def main() -> int:
         if not (OUT / font_url.lstrip("/")).is_file():
             errors.append(f"built CSS requests missing font: {font_url}")
 
-    # Static files from public/ exist once, at the root. A language prefix on
-    # them (/es/illustrations/…, /de/education/….pdf) is a 404 on the live site.
-    # Check every built page: any root-relative href/src that looks like a file
-    # must exist in the build output.
-    asset_ref = re.compile(r'(?:href|src)="(/[^"?#]*\.[A-Za-z0-9]{2,5})(?:[?#][^"]*)?"')
-    missing_assets: dict[str, str] = {}
+    # Every internal link and file reference in every built page must resolve:
+    # a file in out/, a page (dir with index.html, or <path>.html), or a source
+    # in _redirects. This is what catches a language prefix on a file
+    # (/es/illustrations/…), on an English-only page (/de/education/quote/),
+    # and a link to a page that does not exist.
+    redirect_sources = set()
+    for line in (ROOT / "public/_redirects").read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if len(parts) >= 2 and parts[0].startswith("/"):
+            redirect_sources.add(parts[0].rstrip("/") or "/")
+
+    def resolves(url_path: str) -> bool:
+        rel = unquote(url_path).lstrip("/")
+        target = OUT / rel
+        if target.is_file() or (target / "index.html").is_file():
+            return True
+        if rel and (OUT / f"{rel.rstrip('/')}.html").is_file():
+            return True
+        return (url_path.rstrip("/") or "/") in redirect_sources
+
+    link_ref = re.compile(r'(?:href|src)="((?:https://help\.playtronica\.com)?/[^"]*)"')
+    broken_links: dict[str, str] = {}
     for page in OUT.rglob("*.html"):
         html = page.read_text(encoding="utf-8", errors="replace")
-        for ref in set(asset_ref.findall(html)):
-            if ref.startswith("//") or ref.startswith("/cdn-cgi/"):
+        for raw in set(link_ref.findall(html)):
+            ref = raw.replace("https://help.playtronica.com", "", 1).replace("&amp;", "&")
+            ref = re.split(r"[?#]", ref)[0]
+            if not ref.startswith("/") or ref.startswith("//"):
                 continue
-            if not (OUT / unquote(ref).lstrip("/")).is_file():
-                missing_assets.setdefault(ref, str(page.relative_to(OUT)))
-    for ref, first_page in sorted(missing_assets.items()):
-        errors.append(f"built page links to a missing file: {ref} (first seen in {first_page})")
+            if ref.startswith(("/cdn-cgi/", "/api/")):
+                continue  # served by Cloudflare / Pages Functions, not by the export
+            if not resolves(ref):
+                broken_links.setdefault(ref, str(page.relative_to(OUT)))
+    for ref, first_page in sorted(broken_links.items()):
+        errors.append(f"built page links to a missing page or file: {ref} (first seen in {first_page})")
 
     # The language banner must never cut "/de" out of "/devices".
     for bad in OUT.rglob("vices"):
@@ -121,7 +141,7 @@ def main() -> int:
     if errors:
         print("Built Help checks failed:\n- " + "\n- ".join(errors))
         return 1
-    print("Built Help checks OK: Pagefind, Biotron recovery, DAW clock, local font assets and file links")
+    print("Built Help checks OK: Pagefind, Biotron recovery, DAW clock, local font assets and internal links")
     return 0
 
 

@@ -71,3 +71,18 @@ test("translated articles: external, anchor and already-prefixed links are left 
   // "/devices" is not "already prefixed with de".
   assert.equal(localizeInternalLinks('<a href="/devices/">x</a>', "fr"), '<a href="/fr/devices/">x</a>');
 });
+
+test("translated articles: links to English-only pages stay unprefixed", () => {
+  const englishOnly = new Set(["/education/quote/", "/education/curriculum/", "/education/standards/"]);
+  const has = (p) => !englishOnly.has(p);
+  for (const lang of ["de", "es", "fr", "ja"]) {
+    assert.equal(
+      localizeInternalLinks('<a href="/education/quote/?from=guide#form">x</a>', lang, has),
+      '<a href="/education/quote/?from=guide#form">x</a>',
+    );
+    assert.equal(
+      localizeInternalLinks('<a href="/education/welcome/">x</a>', lang, has),
+      `<a href="/${lang}/education/welcome/">x</a>`,
+    );
+  }
+});

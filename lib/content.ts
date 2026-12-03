@@ -70,9 +70,42 @@ function readMarkdownFile(filePath: string, lang: Lang, isFallback: boolean): Pa
     .processSync(content)
     .toString();
   let html = postProcessHtml(rawHtml);
-  if (lang !== DEFAULT_LANG) html = localizeInternalLinks(html, lang);
+  if (lang !== DEFAULT_LANG) {
+    html = localizeInternalLinks(html, lang, (p) => hasTranslatedRoute(p, lang));
+  }
   const fm = data as Frontmatter;
   return { ...fm, filePath, html, lang, isFallback };
+}
+
+/**
+ * Does `/<lang><path>` exist? Every content page does (untranslated ones fall
+ * back to English), and so does every hand-written route that has a twin under
+ * `app/<lang>/`. A hand-written route that exists only at the root — today the
+ * education portal: `/education/quote/`, `/education/curriculum/`,
+ * `/education/standards/` — has no translated twin, so a link to it must stay
+ * unprefixed or it 404s.
+ */
+const translatedRouteCache = new Map<string, boolean>();
+function hasTranslatedRoute(routePath: string, lang: Lang): boolean {
+  const segments = routePath.split("/").filter(Boolean);
+  if (segments.length === 0) return true;
+  const key = `${lang}:${segments.join("/")}`;
+  const cached = translatedRouteCache.get(key);
+  if (cached !== undefined) return cached;
+
+  const appDir = path.join(process.cwd(), "app");
+  const hasPage = (...parts: string[]) => fs.existsSync(path.join(appDir, ...parts, "page.tsx"));
+  let result = true;
+  if (hasPage(...segments) && !hasPage(lang, ...segments)) {
+    // Root-only hand-written route — translated only if content also provides it.
+    const enRoot = contentRoot(DEFAULT_LANG);
+    result =
+      segments.length === 1
+        ? fs.existsSync(path.join(enRoot, segments[0]))
+        : segments.length === 2 && fs.existsSync(path.join(enRoot, segments[0], `${segments[1]}.md`));
+  }
+  translatedRouteCache.set(key, result);
+  return result;
 }
 
 // Static export renders hundreds of routes in the same worker. Components such

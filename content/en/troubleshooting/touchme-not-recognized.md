@@ -132,4 +132,4 @@ Contact: [support@playtronica.com](mailto:support@playtronica.com)
 
 ---
 
-*Related: [Firmware update and factory reset](https://help.playtronica.com/troubleshooting/firmware-reset) · [TouchMe with Ableton Live](https://help.playtronica.com/software/ableton) · [Supported browsers](https://help.playtronica.com/getting-started/browsers)*
+*Related: [Firmware update and factory reset](https://help.playtronica.com/troubleshooting/firmware-reset) · [TouchMe with Ableton Live](https://help.playtronica.com/software/ableton)*
