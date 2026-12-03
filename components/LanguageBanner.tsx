@@ -25,7 +25,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { LANG_CODES, LANGUAGES, langFromPath, localizedPath, type Lang } from "@/lib/i18n";
+import { LANG_CODES, LANGUAGES, langFromPath, switchLanguagePath, type Lang } from "@/lib/i18n";
 
 const STORAGE_KEY = "playtronica.lang.preference";
 
@@ -84,7 +84,7 @@ export function LanguageBanner() {
 
   if (!offerLang) return null;
 
-  const targetPath = localizedPath(offerLang, pathname.replace(/^\/(de|es|fr|ja)/, "") || "/");
+  const targetPath = switchLanguagePath(pathname, offerLang);
 
   function remember(choice: "switch" | "stay") {
     try {

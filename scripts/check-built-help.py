@@ -2,6 +2,7 @@
 """Fail a static Help build when customer-critical assets are missing."""
 
 from pathlib import Path
+from urllib.parse import unquote
 import json
 import re
 
@@ -97,10 +98,30 @@ def main() -> int:
         if not (OUT / font_url.lstrip("/")).is_file():
             errors.append(f"built CSS requests missing font: {font_url}")
 
+    # Static files from public/ exist once, at the root. A language prefix on
+    # them (/es/illustrations/…, /de/education/….pdf) is a 404 on the live site.
+    # Check every built page: any root-relative href/src that looks like a file
+    # must exist in the build output.
+    asset_ref = re.compile(r'(?:href|src)="(/[^"?#]*\.[A-Za-z0-9]{2,5})(?:[?#][^"]*)?"')
+    missing_assets: dict[str, str] = {}
+    for page in OUT.rglob("*.html"):
+        html = page.read_text(encoding="utf-8", errors="replace")
+        for ref in set(asset_ref.findall(html)):
+            if ref.startswith("//") or ref.startswith("/cdn-cgi/"):
+                continue
+            if not (OUT / unquote(ref).lstrip("/")).is_file():
+                missing_assets.setdefault(ref, str(page.relative_to(OUT)))
+    for ref, first_page in sorted(missing_assets.items()):
+        errors.append(f"built page links to a missing file: {ref} (first seen in {first_page})")
+
+    # The language banner must never cut "/de" out of "/devices".
+    for bad in OUT.rglob("vices"):
+        errors.append(f"broken language path in build output: {bad.relative_to(OUT)}")
+
     if errors:
         print("Built Help checks failed:\n- " + "\n- ".join(errors))
         return 1
-    print("Built Help checks OK: Pagefind, Biotron recovery, DAW clock and local font assets")
+    print("Built Help checks OK: Pagefind, Biotron recovery, DAW clock, local font assets and file links")
     return 0
 
 

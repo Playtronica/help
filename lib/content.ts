@@ -4,7 +4,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
-import { DEFAULT_LANG, type Lang } from "./i18n";
+import { DEFAULT_LANG, localizeInternalLinks, type Lang } from "./i18n";
 
 export type Frontmatter = {
   title: string;
@@ -80,20 +80,6 @@ function readMarkdownFile(filePath: string, lang: Lang, isFallback: boolean): Pa
 // without an export-only cache that re-reads and re-renders every Markdown file
 // hundreds of times. Keep development uncached so content edits remain visible.
 const staticPagesCache = new Map<Lang, Page[]>();
-
-/**
- * Rewrite internal links inside rendered article HTML so they keep the reader
- * in their language. `href="/devices/biotron/"` becomes `href="/de/devices/..."`.
- * External links (https:, mailto:), in-page anchors (#...), and links that
- * already carry a language prefix are left alone.
- */
-function localizeInternalLinks(html: string, lang: Lang): string {
-  return html.replace(/href="(\/[^"]*)"/g, (match, href: string) => {
-    if (href.startsWith("//")) return match; // protocol-relative — external
-    if (/^\/(de|es|fr|ja)(\/|$)/.test(href)) return match; // already prefixed
-    return `href="/${lang}${href}"`;
-  });
-}
 
 // Lightweight HTML post-processor:
 //  1) Wrap every <table> in <div class="table-wrap"> so horizontal scroll lives

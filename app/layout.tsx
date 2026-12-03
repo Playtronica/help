@@ -12,6 +12,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { BrandLink } from "@/components/BrandLink";
 import { HtmlLang } from "@/components/HtmlLang";
 import { LanguageBanner } from "@/components/LanguageBanner";
+import { ContactClickTracker } from "@/components/ContactClickTracker";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://help.playtronica.com";
@@ -195,6 +196,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <MobileBottomNav />
         <WhatsAppFeedback />
+        <ContactClickTracker />
         <Analytics />
       </body>
     </html>

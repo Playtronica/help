@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { trackSearch } from "@/lib/analytics-events";
 
 type Hit = { url: string; meta: { title: string }; excerpt: string };
 
@@ -72,6 +73,7 @@ export function SearchBar() {
 
   async function onChange(v: string) {
     setQ(v);
+    latestTyped = v;
     setOpen(true);
     if (!v || v.length < 2) {
       setHits([]);
@@ -243,6 +245,10 @@ type LogEntry = { q: string; hits: number; ts: number };
 
 let debounceTimer: ReturnType<typeof setTimeout> | undefined;
 let lastLoggedQuery: string | undefined;
+// What is in the search box right now. Results arrive asynchronously, so a
+// slow result for "ko" can land after the reader has typed "koala" — only the
+// query that is still in the box is worth recording.
+let latestTyped = "";
 
 function logQuery(q: string, hits: number) {
   if (typeof window === "undefined") return;
@@ -251,8 +257,11 @@ function logQuery(q: string, hits: number) {
   debounceTimer = setTimeout(() => {
     const trimmed = q.trim();
     if (!trimmed || trimmed.length < 2) return;
+    if (trimmed !== latestTyped.trim()) return; // stale result for a half-typed query
     if (lastLoggedQuery === trimmed) return; // avoid logging the same query twice in a row
     lastLoggedQuery = trimmed;
+    // GA4 + Clarity — same debounce and de-dupe as the local log below.
+    trackSearch(trimmed, hits);
     try {
       const raw = localStorage.getItem(LOG_KEY);
       let entries: LogEntry[] = raw ? JSON.parse(raw) : [];

@@ -68,3 +68,44 @@ export function langFromPath(path: string): Lang {
   if (m && isLang(m[1]) && m[1] !== DEFAULT_LANG) return m[1];
   return DEFAULT_LANG;
 }
+
+/**
+ * The same page in another language, starting from any pathname (prefixed or
+ * not). The prefix is only ever removed as a whole path segment — a naive
+ * `replace(/^\/(de|es|fr|ja)/, "")` also eats the "/de" of "/devices" and
+ * produced `/de/vices/touchme` (404) from the language banner.
+ *   switchLanguagePath("/devices/touchme", "de")     → "/de/devices/touchme"
+ *   switchLanguagePath("/es/devices/touchme", "de")  → "/de/devices/touchme"
+ *   switchLanguagePath("/de/devices/touchme", "en")  → "/devices/touchme"
+ */
+export function switchLanguagePath(pathname: string, lang: Lang): string {
+  return localizedPath(lang, canonicalPath(pathname || "/"));
+}
+
+/**
+ * True for a root-relative URL that points at a static file from `public/`
+ * (illustrations, PDFs, …) rather than at a page. Files exist once, at the
+ * root — there is no `/es/illustrations/…` — so they must never get a
+ * language prefix. Pages never have a file extension; files always do.
+ */
+export function isStaticAssetPath(href: string): boolean {
+  const pathOnly = href.split(/[?#]/)[0];
+  const last = pathOnly.split("/").pop() || "";
+  return /\.[a-z0-9]{2,5}$/i.test(last);
+}
+
+/**
+ * Rewrite internal links inside rendered article HTML so they keep the reader
+ * in their language. `href="/devices/biotron/"` becomes `href="/de/devices/..."`.
+ * External links (https:, mailto:), in-page anchors (#...), links that already
+ * carry a language prefix, and links to static files are left alone.
+ */
+export function localizeInternalLinks(html: string, lang: Lang): string {
+  if (lang === DEFAULT_LANG) return html;
+  return html.replace(/href="(\/[^"]*)"/g, (match, href: string) => {
+    if (href.startsWith("//")) return match; // protocol-relative — external
+    if (langFromPath(href) !== DEFAULT_LANG) return match; // already prefixed
+    if (isStaticAssetPath(href)) return match; // public/ file — root only
+    return `href="/${lang}${href}"`;
+  });
+}
