@@ -8,7 +8,7 @@ segment: ["gift-recipient"]
 deflection_target: 120
 order: 3
 status: edited-2026-05
-last_edited: 2026-10-25
+last_edited: 2026-12-03
 emoji: 🎁
 ---
 
@@ -55,6 +55,10 @@ You should hear a note. If not, see "No sound" below.
 - **Playtron only:** are you holding a gold corner of the device with bare skin? Without that contact (the ground), Playtron makes no sound at all. For more checks, see the [Playtron no-sound checklist](/devices/playtron/#if-playtron-is-not-playing).
 
 If none of that works, open the [troubleshooting hub](/troubleshooting/hub/), or email [support@playtronica.com](mailto:support@playtronica.com). We read every email.
+
+## What helps next
+
+Every Playtronica device works out of the box. When you want to do more, see [Accessories, cables, and add-ons](/getting-started/accessories/). The page covers spare cables, phone adapters, patches for skin and plants, and conductive tape, and says when you need each one.
 
 ## If it is not for you
 

@@ -7,7 +7,7 @@ order: 2
 segment: ["gift-recipient", "music-producer"]
 deflection_target: 100
 status: edited-2026-06
-last_edited: 2026-10-25
+last_edited: 2026-12-03
 emoji: 🔌
 ---
 
@@ -69,6 +69,10 @@ Quick checks first — these resolve most cases:
 - **On Playtron:** are you holding a gold corner (the ground) with bare skin? Then see the [Playtron no-sound checklist](/devices/playtron/#if-playtron-is-not-playing).
 
 Still nothing? See [No sound or MIDI not detected](/troubleshooting/no-sound/), or open the [troubleshooting hub](/troubleshooting/hub/) for an interactive walkthrough.
+
+## What helps next
+
+Every Playtronica device works out of the box. When you want to do more, see [Accessories, cables, and add-ons](/getting-started/accessories/). The page covers spare cables, phone adapters, patches for skin and plants, and conductive tape, and says when you need each one.
 
 ## Ask the community
 

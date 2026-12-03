@@ -8,7 +8,7 @@ order: 5
 segment: ["gift-buyer", "international"]
 deflection_target: 110
 status: edited-2026-05
-last_edited: 2026-05-26
+last_edited: 2026-12-03
 emoji: 🚚
 ---
 
@@ -43,6 +43,10 @@ Orders are dispatched within **1 to 2 business days**. During Black Friday and h
 > ⚠️ **Iceland and North Macedonia are not EU members.** Customs charges may apply even though both countries are geographically in Europe.
 
 For typical duty ranges by country, see [Invoice and VAT](/orders/invoice-vat/).
+
+## Ready to order?
+
+Still choosing? [Compare all devices](/devices/compare/) side by side. To order, go to [shop.playtronica.com](https://shop.playtronica.com).
 
 ## Ask the community
 

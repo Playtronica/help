@@ -8,7 +8,7 @@ order: 1
 segment: ["gift-buyer", "music-producer"]
 deflection_target: 40
 status: edited-2026-05
-last_edited: 2026-10-25
+last_edited: 2026-12-03
 emoji: ⭐
 ---
 
@@ -23,6 +23,8 @@ There are five devices:
 - **Biotron** — clip the two contacts to a houseplant. The plant plays the music.
 - **Orbita** — a round device with a motor. It plays a step sequence by itself.
 - **Scales** — place an object on the plate. Heavier objects play higher notes.
+
+Not sure which one fits you? [Compare all devices](/devices/compare/) side by side. Every device is available at [shop.playtronica.com](https://shop.playtronica.com).
 
 Every device works with the music software you probably already have: Ableton, Logic, GarageBand, FL Studio. If you do not have music software, open [Play](https://play.playtronica.com) for Playtron. For any device, [synth.playtronica.com](https://synth.playtronica.com) is a free browser-based synth.
 

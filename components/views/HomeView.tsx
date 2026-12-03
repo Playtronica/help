@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { groupedNav, SECTION_TITLES } from "@/lib/content";
 import { localizedPath, type Lang } from "@/lib/i18n";
+import { DEVICE_SHOP, HOME_CHOICES, withHelpUtm } from "@/lib/shop";
 
 // Section order on the homepage. Section titles stay English here — they are
 // design labels, localised in SECTION_TITLES lookups elsewhere.
@@ -46,15 +47,69 @@ export function HomeView({ lang }: { lang: Lang }) {
             anything.
           </span>
         </h1>
-        <p className="mt-4 max-w-[56ch] text-[16px] leading-relaxed text-ink-soft md:text-[17px]">
-          Everything you need to make music from plants, water, fruit, your hands. Find what you need in two clicks — or zero, using the search above.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-6">
+          <h2 className="font-mono text-[13px] font-bold uppercase tracking-[0.1em]">
+            Choosing a device?
+          </h2>
+          <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+            {HOME_CHOICES.map((slug) => {
+              const d = DEVICE_SHOP[slug];
+              return (
+                <li
+                  key={slug}
+                  className="flex items-center gap-3 border-[1.5px] border-rule bg-white p-3 md:flex-col md:items-stretch md:gap-2 md:p-4"
+                >
+                  <div className="min-w-0 flex-1">
+                    <Link
+                      href={lp(`/devices/${slug}/`)}
+                      className="font-bold leading-tight hover:text-accent"
+                    >
+                      <span className="mr-1.5">{d.emoji}</span>
+                      {d.name}
+                    </Link>
+                    <p className="mt-1 text-[14px] leading-snug text-ink-soft">{d.what}</p>
+                  </div>
+                  <a
+                    href={withHelpUtm(d.product, "/")}
+                    aria-label={`See ${d.name} in the shop`}
+                    className="inline-flex min-h-[40px] shrink-0 items-center justify-center border-[1.5px] border-rule bg-ink px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.06em] text-white transition hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-block-sm md:mt-auto"
+                  >
+                    <span className="md:hidden">Shop →</span>
+                    <span className="hidden md:inline">See {d.name} in the shop →</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link
+              href={lp("/devices/compare/")}
+              className="inline-flex min-h-[40px] items-center border-[1.5px] border-rule bg-hl px-3 py-1.5 text-[14px] font-bold transition hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-block-sm"
+            >
+              📊 Compare all devices →
+            </Link>
+            <span className="text-[14px] text-ink-soft">
+              <Link href={lp("/orders/shipping-delivery/")} className="text-accent hover:underline">Shipping</Link>
+              {" · "}
+              <Link href={lp("/orders/returns-refunds/")} className="text-accent hover:underline">Returns</Link>
+              {" · "}
+              <Link href={lp("/getting-started/whats-in-the-box/")} className="text-accent hover:underline">What is in the box</Link>
+            </span>
+          </div>
+        </div>
+
+        <h2 className="mt-7 font-mono text-[13px] font-bold uppercase tracking-[0.1em]">
+          Already have a device?
+        </h2>
+        <div className="mt-3 flex flex-wrap gap-2">
           <QuickPill href={lp("/orders/track-your-order/")} label="📦 Track my order" />
           <QuickPill href={lp("/orders/invoice-vat/")} label="🧾 Invoice & VAT" />
           <QuickPill href={lp("/getting-started/got-it-as-a-gift/")} label="🎁 Got it as a gift?" />
           <QuickPill href={lp("/troubleshooting/hub/")} label="🔧 Not working?" />
         </div>
+        <p className="mt-5 max-w-[56ch] text-[15px] leading-relaxed text-ink-soft">
+          Everything you need to make music from plants, water, fruit, your hands. Find what you need in two clicks — or zero, using the search above.
+        </p>
       </section>
 
       <div className="px-4 py-2 md:px-0 md:py-0">
