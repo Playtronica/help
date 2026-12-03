@@ -8,21 +8,23 @@ order: 1
 segment: ["gift-buyer", "music-producer"]
 deflection_target: 40
 status: edited-2026-05
-last_edited: 2026-10-25
+last_edited: 2026-12-03
 emoji: ⭐
 ---
 
 Playtronica makes small devices that turn everyday objects into music. Touch a plant, a glass of water, or a friend's hand — and a note plays. Some devices read the small electrical signals in your skin. Others read the bio-electrical signals of a houseplant. One is a self-playing sequencer that rotates.
 
-We have been doing this since 2014. We started with workshops where children made music from cactuses. We are now a small studio with team members in Berlin and Paris. Our devices are bare circuit boards by design — no plastic case.
-
 There are five devices:
 
-- **TouchMe** — touch two gold pads with bare skin. Notes play. The simplest device.
-- **Playtron** — clip alligator wires to anything that conducts electricity (fruit, water, foil, skin). Touch the object to play.
-- **Biotron** — clip the two contacts to a houseplant. The plant plays the music.
-- **Orbita** — a round device with a motor. It plays a step sequence by itself.
-- **Scales** — place an object on the plate. Heavier objects play higher notes.
+- **[TouchMe](/devices/touchme/)** — touch two gold pads with bare skin. Notes play. The simplest device.
+- **[Playtron](/devices/playtron/)** — clip alligator wires to anything that conducts electricity (fruit, water, foil, skin). Touch the object to play.
+- **[Biotron](/devices/biotron/)** — clip the two contacts to a houseplant. The plant plays the music.
+- **[Orbita](/devices/orbita/)** — a round device with a motor. It plays a step sequence by itself.
+- **[Scales](/devices/scales/)** — place an object on the plate. Heavier objects play higher notes.
+
+Not sure which one fits you? [Compare all devices](/devices/compare/) side by side. Every device is available at [shop.playtronica.com](https://shop.playtronica.com).
+
+We have been doing this since 2014. We started with workshops where children made music from cactuses. We are now a small studio with team members in Berlin and Paris. Our devices are bare circuit boards by design — no plastic case.
 
 Every device works with the music software you probably already have: Ableton, Logic, GarageBand, FL Studio. If you do not have music software, open [Play](https://play.playtronica.com) for Playtron. For any device, [synth.playtronica.com](https://synth.playtronica.com) is a free browser-based synth.
 

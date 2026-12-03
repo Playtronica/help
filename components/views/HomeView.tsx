@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { groupedNav, SECTION_TITLES } from "@/lib/content";
 import { localizedPath, type Lang } from "@/lib/i18n";
+import { HomeIntro } from "@/components/ShopChrome";
 
 // Section order on the homepage. Section titles stay English here — they are
 // design labels, localised in SECTION_TITLES lookups elsewhere.
@@ -46,15 +47,16 @@ export function HomeView({ lang }: { lang: Lang }) {
             anything.
           </span>
         </h1>
-        <p className="mt-4 max-w-[56ch] text-[16px] leading-relaxed text-ink-soft md:text-[17px]">
-          Everything you need to make music from plants, water, fruit, your hands. Find what you need in two clicks — or zero, using the search above.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <QuickPill href={lp("/orders/track-your-order/")} label="📦 Track my order" />
-          <QuickPill href={lp("/orders/invoice-vat/")} label="🧾 Invoice & VAT" />
-          <QuickPill href={lp("/getting-started/got-it-as-a-gift/")} label="🎁 Got it as a gift?" />
-          <QuickPill href={lp("/troubleshooting/hub/")} label="🔧 Not working?" />
-        </div>
+        <HomeIntro
+          owner={
+            <div className="mt-5 flex flex-wrap gap-2">
+              <QuickPill href={lp("/orders/track-your-order/")} label="📦 Track my order" />
+              <QuickPill href={lp("/orders/invoice-vat/")} label="🧾 Invoice & VAT" />
+              <QuickPill href={lp("/getting-started/got-it-as-a-gift/")} label="🎁 Got it as a gift?" />
+              <QuickPill href={lp("/troubleshooting/hub/")} label="🔧 Not working?" />
+            </div>
+          }
+        />
       </section>
 
       <div className="px-4 py-2 md:px-0 md:py-0">

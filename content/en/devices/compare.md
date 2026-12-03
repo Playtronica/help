@@ -7,7 +7,7 @@ order: 0
 segment: ["gift-buyer", "music-producer", "b2b"]
 deflection_target: 30
 status: new-2026-05
-last_edited: 2026-11-11
+last_edited: 2026-12-03
 emoji: 📊
 ---
 
@@ -22,11 +22,11 @@ Marshmellow is a USB MIDI host. It does not pass audio.
 
 | Device | Plays itself? | What you do | Best partner |
 |---|---|---|---|
-| **TouchMe** | No | Touch the device with your skin | Another person + TouchMe |
-| **Playtron** | No | Clip 16 wires to fruit, water, foil, or skin | TouchMe in the other hand |
-| **Biotron** | Yes — the plant plays | Plug into a houseplant | Headphones and a chair |
-| **Orbita** | Yes — the motor plays | Place coloured magnets on a rotating disc | Any DAW or sampler app |
-| **Scales** | No | Place an object on the plate | Other Scales devices |
+| **[TouchMe](/devices/touchme/)** | No | Touch the device with your skin | Another person + TouchMe |
+| **[Playtron](/devices/playtron/)** | No | Clip 16 wires to fruit, water, foil, or skin | TouchMe in the other hand |
+| **[Biotron](/devices/biotron/)** | Yes — the plant plays | Plug into a houseplant | Headphones and a chair |
+| **[Orbita](/devices/orbita/)** | Yes — the motor plays | Place coloured magnets on a rotating disc | Any DAW or sampler app |
+| **[Scales](/devices/scales/)** | No | Place an object on the plate | Other Scales devices |
 
 ## Pick by what you want to do
 

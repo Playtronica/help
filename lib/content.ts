@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { tagShopLinksInHtml } from "./shop";
 import path from "node:path";
 import matter from "gray-matter";
 import { remark } from "remark";
@@ -74,7 +75,9 @@ function readMarkdownFile(filePath: string, lang: Lang, isFallback: boolean): Pa
     html = localizeInternalLinks(html, lang, (p) => hasTranslatedRoute(p, lang));
   }
   const fm = data as Frontmatter;
-  return { ...fm, filePath, html, lang, isFallback };
+  // Every Help → shop link carries utm_source=help and the page it came from.
+  const taggedHtml = tagShopLinksInHtml(html, `/${fm.section}/${fm.slug}/`);
+  return { ...fm, filePath, html: taggedHtml, lang, isFallback };
 }
 
 /**

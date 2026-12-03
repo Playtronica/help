@@ -7,7 +7,7 @@ order: 1
 segment: ["gift-buyer", "music-producer"]
 deflection_target: 50
 status: edited-2026-09
-last_edited: 2026-11-11
+last_edited: 2026-12-03
 emoji: 🤔
 ---
 
@@ -79,6 +79,8 @@ MIDI Marshmellow passes MIDI from Playtron, TouchMe, or Biotron to a hardware sy
 | Scales | Weight on a load cell | No | No |
 
 > 📊 **Looking to choose between devices, not identify one?** See the [full comparison page](/devices/compare/) — spec matrix, software compatibility, what's in each box, prices, and a decision tree by use case.
+
+> 🛒 **Do not have a device yet?** Every device on this page is available at [shop.playtronica.com](https://shop.playtronica.com).
 
 ## Still not sure?
 

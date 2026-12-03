@@ -7,7 +7,7 @@ order: 4
 segment: ["gift-recipient", "music-producer"]
 deflection_target: 60
 status: edited-2026-05
-last_edited: 2026-10-25
+last_edited: 2026-12-03
 emoji: 📦
 ---
 
@@ -23,6 +23,7 @@ You will need a computer with **Chrome** installed to use a Playtronica device i
 - **USB cable** — for connecting to your computer.
 - **Quick-start card.**
 - [Open TouchMe online](https://touchme.playtronica.com/).
+- [See TouchMe in the shop](https://shop.playtronica.com/products/touchme).
 
 ## 🍉 Playtron
 
@@ -31,14 +32,16 @@ You will need a computer with **Chrome** installed to use a Playtronica device i
 - **Alligator-clip cables** — 20 in the box: enough for all 16 pins and Ground, plus two spares.
 - **Quick-start card.**
 - [Play Playtron online](https://play.playtronica.com/).
+- [See Playtron in the shop](https://shop.playtronica.com/products/playtron).
 
 ## 🌿 Biotron
 
 - **Biotron device** — the main PCB with a built-in light sensor.
 - **Two contacts on cables** — for clipping to plant leaves or branches.
 - **Quick-start card.**
+- [See Biotron in the shop](https://shop.playtronica.com/products/biotron).
 
-> ℹ️ **A USB cable is not included.** You will need a USB cable that matches Biotron's port and your computer.
+> ℹ️ **A USB cable is not included.** You will need a USB cable that matches Biotron's port and your computer. See [Accessories](/getting-started/accessories/#cables) for the cable options.
 
 ## 🌀 Orbita
 
@@ -46,6 +49,7 @@ You will need a computer with **Chrome** installed to use a Playtronica device i
 - **USB cable.**
 - **Set of coloured magnets** — for placing on the four tracks.
 - **Quick-start card.**
+- [See Orbita in the shop](https://shop.playtronica.com/products/orbita).
 
 ## ⚖️ Scales
 

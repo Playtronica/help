@@ -1,3 +1,4 @@
+import { ShopClickTracker, ShopHeaderLink } from "@/components/ShopChrome";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { slimNav, type SlimNavGroup } from "@/lib/content";
@@ -166,6 +167,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <LanguageSwitcher />
             </div>
 
+            <ShopHeaderLink />
+
             <a
               href="mailto:support@playtronica.com"
               className="hidden border-[1.5px] border-ink bg-ink px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.06em] text-bg transition hover:bg-accent hover:border-accent md:inline-block"
@@ -179,6 +182,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <SearchBar />
           </div>
         </header>
+        <ShopClickTracker />
 
         <div className="mx-auto flex max-w-6xl gap-8 px-4 py-6 md:py-8">
           <Sidebar navByLang={navByLang} />
@@ -191,6 +195,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ∿ playtronica / help · made with care ·{" "}
           <a href="https://github.com/Playtronica/help" className="text-accent hover:underline">
             source on github
+          </a>
+          {" · "}
+          <a href="https://shop.playtronica.com/?utm_source=help&utm_medium=referral&utm_campaign=footer" data-shop-placement="footer" className="text-accent hover:underline">
+            shop
           </a>
         </footer>
 

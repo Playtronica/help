@@ -108,6 +108,8 @@ export function MobileNavDrawer({ navByLang }: { navByLang: Record<Lang, SlimNav
         <div className="border-t-[1.5px] border-rule px-4 py-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-soft">
           ∿ playtronica · made with care ·{" "}
           <a href="mailto:support@playtronica.com" className="text-accent normal-case">contact</a>
+          {" · "}
+          <a href="https://shop.playtronica.com/?utm_source=help&utm_medium=referral&utm_campaign=menu" data-shop-placement="menu" className="text-accent normal-case">shop</a>
         </div>
       </aside>
     </>

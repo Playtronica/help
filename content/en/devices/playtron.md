@@ -7,7 +7,7 @@ order: 2
 segment: ["music-producer", "gift-recipient", "creator"]
 deflection_target: 90
 status: edited-2026-08
-last_edited: 2026-10-25
+last_edited: 2026-12-03
 emoji: 🍉
 ---
 
@@ -21,9 +21,9 @@ Playtron turns any conductive object into a piano key. Clip alligator wires to f
 
 > 🎛️ **Playtron plays through Play.** [Play](https://play.playtronica.com) is Playtronica's online sampler made for Playtron: choose a sound pack, plug in Playtron, touch to play. No installation. No Playtron yet? Try the sounds with your keyboard or touch screen.
 
-> 🛒 **Don't have one yet?** [Buy Playtron on shop.playtronica.com](https://shop.playtronica.com/products/playtron) — White or Black (Limited). The box ships with the USB cable and 20 alligator-clip cables.
-
 {{ youtube: ibQuzjFUJd4 title="How to connect Playtron — Playtronica tutorial" }}
+
+[See Playtron in the shop →](https://shop.playtronica.com/products/playtron)
 
 ## Grounding — the one thing to understand first
 

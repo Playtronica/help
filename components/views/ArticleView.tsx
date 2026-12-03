@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getAllPages, getPage, SECTION_TITLES, type Page } from "@/lib/content";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { ArticleBody } from "@/components/ArticleBody";
+import { BuyBox } from "@/components/BuyBox";
 import { localizedPath, type Lang } from "@/lib/i18n";
 
 const SITE_URL =
@@ -217,6 +218,8 @@ export function ArticleView({
       {p.summary && (
         <p className="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-ink-soft">{p.summary}</p>
       )}
+
+      {p.section === "devices" && <BuyBox lang={lang} slug={p.slug} />}
 
       <hr className="my-6 border-0 border-t-[1.5px] border-rule" />
 
