@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { loadTs } from "./load-ts.mjs";
 
-const { contactMethodFromHref, contactTargetFromHref, trackSearch, trackContactClick } =
+const { contactMethodFromHref, safeSearchTerm, trackSearch, trackContactClick } =
   await loadTs("lib/analytics-events.ts");
 
 function withWindow(fn) {
@@ -32,20 +32,30 @@ test("contact links are recognised by method", () => {
   assert.equal(contactMethodFromHref(null), null);
 });
 
-test("the pre-filled message never reaches analytics", () => {
-  assert.equal(contactTargetFromHref("https://wa.me/123456?text=my%20private%20words"), "wa.me/123456");
-  assert.equal(contactTargetFromHref("mailto:support@playtronica.com?subject=x&body=y"), "support@playtronica.com");
+test("contact_click sends only the channel and the page — no address, number or message", () => {
+  withWindow((calls) => {
+    trackContactClick("whatsapp");
+    trackContactClick("email");
+    assert.deepEqual(calls.gtag, [
+      ["event", "contact_click", { method: "whatsapp", page_path: "/site/contact/" }],
+      ["event", "contact_click", { method: "email", page_path: "/site/contact/" }],
+    ]);
+    assert.deepEqual(calls.clarity[0], ["event", "contact_click_whatsapp"]);
+  });
 });
 
-test("contact_click goes to GA4 and Clarity with method and page", () => {
+test("search term: emails, phone and order numbers are redacted, long text is cut", () => {
+  assert.equal(safeSearchTerm("  koala   app "), "koala app");
+  assert.equal(safeSearchTerm("jane@example.com not working"), "[redacted]");
+  assert.equal(safeSearchTerm("order 123456"), "[redacted]");
+  assert.equal(safeSearchTerm("+44 20 7946 0958"), "[redacted]");
+  assert.equal(safeSearchTerm("midi channel 10"), "midi channel 10");
+  assert.equal(safeSearchTerm("touchme 2024"), "touchme 2024");
+  assert.equal(safeSearchTerm("x".repeat(200)).length, 60);
   withWindow((calls) => {
-    trackContactClick("whatsapp", "https://wa.me/123456?text=secret");
-    assert.deepEqual(calls.gtag, [[
-      "event", "contact_click",
-      { method: "whatsapp", page_path: "/site/contact/", contact_target: "wa.me/123456" },
-    ]]);
-    assert.deepEqual(calls.clarity[0], ["event", "contact_click_whatsapp"]);
-    assert.ok(!JSON.stringify(calls).includes("secret"));
+    trackSearch("where is order 34739123", 2);
+    assert.equal(calls.gtag[0][2].search_term, "[redacted]");
+    assert.ok(!JSON.stringify(calls).includes("34739123"));
   });
 });
 
@@ -64,11 +74,11 @@ test("search goes to GA4 with search_term and results_count; empty queries are n
 
 test("no trackers loaded, or no window at all — silent no-op", () => {
   trackSearch("koala", 1);
-  trackContactClick("email", "mailto:support@playtronica.com");
+  trackContactClick("email");
   globalThis.window = {};
   try {
     trackSearch("koala", 1);
-    trackContactClick("email", "mailto:support@playtronica.com");
+    trackContactClick("email");
   } finally {
     delete globalThis.window;
   }

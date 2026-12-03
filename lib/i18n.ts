@@ -91,7 +91,29 @@ export function switchLanguagePath(pathname: string, lang: Lang): string {
 export function isStaticAssetPath(href: string): boolean {
   const pathOnly = href.split(/[?#]/)[0];
   const last = pathOnly.split("/").pop() || "";
-  return /\.[a-z0-9]{2,5}$/i.test(last);
+  return STATIC_FILE_EXT.test(last);
+}
+
+// An explicit list, so a dotted slug such as `/firmware/v1.20` stays a page.
+const STATIC_FILE_EXT =
+  /\.(svg|png|jpe?g|gif|webp|avif|ico|pdf|txt|xml|json|csv|css|js|mp3|wav|ogg|mp4|webm|zip|mid|midi|woff2?|html?)$/i;
+
+/**
+ * Hand-written pages that exist in English only — no `/de/…` twin. The language
+ * banner must not offer a translation there, and links to them stay
+ * unprefixed. tests/unit/i18n.test.mjs keeps this list equal to what is in app/.
+ */
+export const ENGLISH_ONLY_ROUTES: readonly string[] = [
+  "/education/curriculum",
+  "/education/quote",
+  "/education/standards",
+  "/education/thanks-download",
+  "/education/thanks-quote",
+];
+
+export function isEnglishOnlyRoute(pathname: string): boolean {
+  const p = canonicalPath((pathname || "/").split(/[?#]/)[0]).replace(/\/+$/, "");
+  return ENGLISH_ONLY_ROUTES.includes(p);
 }
 
 /**
@@ -111,9 +133,10 @@ export function localizeInternalLinks(
   if (lang === DEFAULT_LANG) return html;
   return html.replace(/href="(\/[^"]*)"/g, (match, href: string) => {
     if (href.startsWith("//")) return match; // protocol-relative — external
-    if (langFromPath(href) !== DEFAULT_LANG) return match; // already prefixed
+    const pathOnly = href.split(/[?#]/)[0];
+    if (langFromPath(pathOnly) !== DEFAULT_LANG) return match; // already prefixed
     if (isStaticAssetPath(href)) return match; // public/ file — root only
-    if (!hasTranslation(href.split(/[?#]/)[0])) return match; // English-only page
+    if (!hasTranslation(pathOnly)) return match; // English-only page
     return `href="/${lang}${href}"`;
   });
 }

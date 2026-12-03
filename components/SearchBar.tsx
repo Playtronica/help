@@ -252,6 +252,9 @@ let latestTyped = "";
 
 function logQuery(q: string, hits: number) {
   if (typeof window === "undefined") return;
+  // A late result for a half-typed query must not cancel the timer of the
+  // query that is in the box now.
+  if (q.trim() !== latestTyped.trim()) return;
   // Debounce — store the final query after 800ms of no-typing, not every keystroke.
   if (debounceTimer) clearTimeout(debounceTimer);
   debounceTimer = setTimeout(() => {

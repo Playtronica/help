@@ -22,7 +22,7 @@ export function ContactClickTracker() {
       if (!link) return;
       const href = link.getAttribute("href") || "";
       const method = contactMethodFromHref(href);
-      if (method) trackContactClick(method, href);
+      if (method) trackContactClick(method);
     }
     // Capture phase: still fires if a widget stops propagation.
     document.addEventListener("click", onClick, true);

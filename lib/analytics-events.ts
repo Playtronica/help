@@ -24,13 +24,18 @@ export function contactMethodFromHref(href: string | null | undefined): ContactM
   return null;
 }
 
+const SEARCH_TERM_MAX = 60;
+
 /**
- * The address or number a contact link points at, without the query string.
- * The query carries the pre-filled message (which can contain text the reader
- * selected or typed) — that must never reach analytics.
+ * The search box is free text: a reader can paste an email address, a phone or
+ * an order number. Those never go to analytics — the term is replaced, the
+ * event (and its result count) is kept.
  */
-export function contactTargetFromHref(href: string): string {
-  return href.trim().split(/[?#]/)[0].replace(/^mailto:/i, "").replace(/^(https?:)?\/\//i, "").slice(0, 100);
+export function safeSearchTerm(term: string): string {
+  const t = term.trim().replace(/\s+/g, " ");
+  if (!t) return "";
+  if (t.includes("@") || /\d(?:[\s().+-]*\d){5,}/.test(t)) return "[redacted]";
+  return t.slice(0, SEARCH_TERM_MAX);
 }
 
 type Trackers = {
@@ -49,7 +54,7 @@ function pagePath(): string {
 /** One finished search query (the caller debounces — never one per keystroke). */
 export function trackSearch(term: string, resultsCount: number): void {
   const w = trackers();
-  const searchTerm = term.trim().slice(0, 100);
+  const searchTerm = safeSearchTerm(term);
   if (!w || !searchTerm) return;
   try {
     w.gtag?.("event", "search", {
@@ -68,15 +73,17 @@ export function trackSearch(term: string, resultsCount: number): void {
   }
 }
 
-/** A click on a `mailto:` or WhatsApp link. */
-export function trackContactClick(method: ContactMethod, href: string): void {
+/**
+ * A click on a `mailto:` or WhatsApp link. Only the channel and the page are
+ * sent — never the address, the number or the pre-filled message.
+ */
+export function trackContactClick(method: ContactMethod): void {
   const w = trackers();
   if (!w) return;
   try {
     w.gtag?.("event", "contact_click", {
       method,
       page_path: pagePath(),
-      contact_target: contactTargetFromHref(href),
     });
   } catch {
     /* gtag not loaded — non-fatal */

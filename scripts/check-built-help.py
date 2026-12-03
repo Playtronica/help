@@ -104,10 +104,12 @@ def main() -> int:
     # (/es/illustrations/…), on an English-only page (/de/education/quote/),
     # and a link to a page that does not exist.
     redirect_sources = set()
+    redirect_targets: dict[str, str] = {}
     for line in (ROOT / "public/_redirects").read_text(encoding="utf-8").splitlines():
         parts = line.split()
         if len(parts) >= 2 and parts[0].startswith("/"):
             redirect_sources.add(parts[0].rstrip("/") or "/")
+            redirect_targets[parts[0].rstrip("/") or "/"] = parts[1]
 
     def resolves(url_path: str) -> bool:
         rel = unquote(url_path).lstrip("/")
@@ -133,6 +135,16 @@ def main() -> int:
                 broken_links.setdefault(ref, str(page.relative_to(OUT)))
     for ref, first_page in sorted(broken_links.items()):
         errors.append(f"built page links to a missing page or file: {ref} (first seen in {first_page})")
+
+    # A redirect must never take over an address where a real page is built.
+    for src in sorted(redirect_sources):
+        if "*" in src or ":" in src or src == "/":
+            continue
+        if redirect_targets[src].startswith(src + "/"):
+            continue  # a section address sent on to its own landing page — intended
+        built = OUT / src.lstrip("/")
+        if built.is_file() or (built / "index.html").is_file():
+            errors.append(f"_redirects rule shadows a built page: {src}")
 
     # The language banner must never cut "/de" out of "/devices".
     for bad in OUT.rglob("vices"):

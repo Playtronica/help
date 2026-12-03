@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { loadTs } from "./load-ts.mjs";
 
 const i18n = await loadTs("lib/i18n.ts");
-const { switchLanguagePath, localizeInternalLinks, isStaticAssetPath, canonicalPath, langFromPath } = i18n;
+const { switchLanguagePath, localizeInternalLinks, isStaticAssetPath, canonicalPath, langFromPath, isEnglishOnlyRoute, ENGLISH_ONLY_ROUTES } = i18n;
 
 test("language banner: /devices keeps its \"de\" (was /de/vices/touchme → 404)", () => {
   for (const lang of ["de", "es", "fr", "ja"]) {
@@ -85,4 +85,43 @@ test("translated articles: links to English-only pages stay unprefixed", () => {
       `<a href="/${lang}/education/welcome/">x</a>`,
     );
   }
+});
+
+test("files are recognised by a known extension; dotted slugs stay pages", () => {
+  for (const f of ["/a/b.svg", "/a/b.PDF?v=1", "/a/b.png#x", "/a/lesson-1.pdf"]) assert.equal(isStaticAssetPath(f), true, f);
+  for (const p of ["/firmware/v1.20", "/x/v1.2.10/", "/x/file.name", "/devices/touchme/", "/"]) assert.equal(isStaticAssetPath(p), false, p);
+  assert.equal(localizeInternalLinks('<a href="/firmware/v1.20">x</a>', "de"), '<a href="/de/firmware/v1.20">x</a>');
+});
+
+test("a link that already has a language prefix is not prefixed again, with ? or # too", () => {
+  assert.equal(localizeInternalLinks('<a href="/fr#a">x</a>', "es"), '<a href="/fr#a">x</a>');
+  assert.equal(localizeInternalLinks('<a href="/de?x=1">x</a>', "es"), '<a href="/de?x=1">x</a>');
+});
+
+test("language banner is not offered on English-only pages; the list matches app/", async () => {
+  assert.equal(isEnglishOnlyRoute("/education/quote/"), true);
+  assert.equal(isEnglishOnlyRoute("/education/quote"), true);
+  assert.equal(isEnglishOnlyRoute("/education/"), false);
+  assert.equal(isEnglishOnlyRoute("/devices/touchme/"), false);
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const app = path.join(process.cwd(), "app");
+  const langs = ["de", "es", "fr", "ja"];
+  const found = [];
+  (function walk(dir, rel) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) {
+        if (!rel && langs.includes(e.name)) continue;
+        if (e.name.startsWith("[")) continue;
+        walk(path.join(dir, e.name), rel + "/" + e.name);
+      } else if (e.name === "page.tsx" && rel) {
+        const twin = langs.every((l) => fs.existsSync(path.join(app, l, rel, "page.tsx")));
+        const seg = rel.split("/").filter(Boolean);
+        const en = path.join(process.cwd(), "content", "en");
+        const fromContent = seg.length === 1 ? fs.existsSync(path.join(en, seg[0])) : fs.existsSync(path.join(en, seg[0], seg[1] + ".md"));
+        if (!twin && !fromContent) found.push(rel);
+      }
+    }
+  })(app, "");
+  assert.deepEqual(found.sort(), [...ENGLISH_ONLY_ROUTES].sort());
 });

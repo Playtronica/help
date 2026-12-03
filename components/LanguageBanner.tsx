@@ -25,7 +25,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { LANG_CODES, LANGUAGES, langFromPath, switchLanguagePath, type Lang } from "@/lib/i18n";
+import { LANG_CODES, LANGUAGES, isEnglishOnlyRoute, langFromPath, switchLanguagePath, type Lang } from "@/lib/i18n";
 
 const STORAGE_KEY = "playtronica.lang.preference";
 
@@ -82,7 +82,8 @@ export function LanguageBanner() {
     if (candidate) setOfferLang(candidate);
   }, [currentLang]);
 
-  if (!offerLang) return null;
+  // English-only pages (the schools portal forms) have no translation to offer.
+  if (!offerLang || isEnglishOnlyRoute(pathname)) return null;
 
   const targetPath = switchLanguagePath(pathname, offerLang);
 
