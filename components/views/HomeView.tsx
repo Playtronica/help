@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { groupedNav, SECTION_TITLES } from "@/lib/content";
 import { localizedPath, type Lang } from "@/lib/i18n";
-import { DEVICE_SHOP, HOME_CHOICES, withHelpUtm } from "@/lib/shop";
+import { HOME_CHOICES } from "@/lib/shop";
+import { DeviceChoices } from "@/components/DeviceChoices";
 
 // Section order on the homepage. Section titles stay English here — they are
 // design labels, localised in SECTION_TITLES lookups elsewhere.
@@ -49,52 +50,30 @@ export function HomeView({ lang }: { lang: Lang }) {
         </h1>
         <div className="mt-6">
           <h2 className="font-mono text-[13px] font-bold uppercase tracking-[0.1em]">
+            Before you pay
+          </h2>
+          <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+            <PayPill href={lp("/orders/shipping-delivery/")} label="🚚 Delivery to my country" />
+            <PayPill href={lp("/orders/returns-refunds/")} label="↩️ Returns — 30 days" />
+            <PayPill href={lp("/software/mobile/")} label="📱 Works with my phone?" />
+            <PayPill href={lp("/getting-started/whats-in-the-box/")} label="📦 In the box · what else I need" />
+          </div>
+        </div>
+
+        <div className="mt-6">
+          <h2 className="font-mono text-[13px] font-bold uppercase tracking-[0.1em]">
             Choosing a device?
           </h2>
-          <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
-            {HOME_CHOICES.map((slug) => {
-              const d = DEVICE_SHOP[slug];
-              return (
-                <li
-                  key={slug}
-                  className="flex items-center gap-3 border-[1.5px] border-rule bg-white p-3 md:flex-col md:items-stretch md:gap-2 md:p-4"
-                >
-                  <div className="min-w-0 flex-1">
-                    <Link
-                      href={lp(`/devices/${slug}/`)}
-                      className="font-bold leading-tight hover:text-accent"
-                    >
-                      <span className="mr-1.5">{d.emoji}</span>
-                      {d.name}
-                    </Link>
-                    <p className="mt-1 text-[14px] leading-snug text-ink-soft">{d.what}</p>
-                  </div>
-                  <a
-                    href={withHelpUtm(d.product, "/")}
-                    aria-label={`See ${d.name} in the shop`}
-                    className="inline-flex min-h-[40px] shrink-0 items-center justify-center border-[1.5px] border-rule bg-ink px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.06em] text-white transition hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-block-sm md:mt-auto"
-                  >
-                    <span className="md:hidden">Shop →</span>
-                    <span className="hidden md:inline">See {d.name} in the shop →</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="mt-3">
+            <DeviceChoices lang={lang} slugs={HOME_CHOICES} helpPath="/" />
+          </div>
+          <div className="mt-3">
             <Link
               href={lp("/devices/compare/")}
-              className="inline-flex min-h-[40px] items-center border-[1.5px] border-rule bg-hl px-3 py-1.5 text-[14px] font-bold transition hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-block-sm"
+              className="inline-flex min-h-[44px] items-center border-[1.5px] border-rule bg-hl px-3 py-1.5 text-[14px] font-bold transition hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-block-sm"
             >
               📊 Compare all devices →
             </Link>
-            <span className="text-[14px] text-ink-soft">
-              <Link href={lp("/orders/shipping-delivery/")} className="text-accent hover:underline">Shipping</Link>
-              {" · "}
-              <Link href={lp("/orders/returns-refunds/")} className="text-accent hover:underline">Returns</Link>
-              {" · "}
-              <Link href={lp("/getting-started/whats-in-the-box/")} className="text-accent hover:underline">What is in the box</Link>
-            </span>
           </div>
         </div>
 
@@ -166,6 +145,17 @@ export function HomeView({ lang }: { lang: Lang }) {
         })}
       </div>
     </div>
+  );
+}
+
+function PayPill({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      className="flex min-h-[48px] items-center border-[1.5px] border-rule bg-white px-3 py-2 text-[14px] font-bold leading-snug transition hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-block-sm"
+    >
+      {label}
+    </Link>
   );
 }
 

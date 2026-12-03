@@ -39,6 +39,8 @@ The music does not come from the device. The music comes from the connection bet
 
 {{ youtube: lXe4WExMyeM title="TouchMe explained — official Playtronica demo" }}
 
+<p><a class="shop-btn" href="https://shop.playtronica.com/products/touchme">See TouchMe in the shop →</a></p>
+
 ## Three ways to play
 
 **Alone.** Hold both pads with bare skin — one hand on each pad. A note plays as long as the circuit is complete. Move your fingers across the pads to change the volume and brightness.

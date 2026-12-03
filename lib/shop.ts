@@ -69,6 +69,8 @@ export type DeviceShopInfo = {
   /** A bundle or kit the device article already links to. Omitted when the
    *  shop has no live bundle for the device (Orbita, checked 2026-12-03). */
   bundle?: { label: string; url: string };
+  /** One more link the buyer of this device needs before paying. */
+  extra?: { label: string; url: string };
   /** Anchor of the device on /getting-started/whats-in-the-box/. */
   boxAnchor: string;
 };
@@ -108,6 +110,7 @@ export const DEVICE_SHOP: Record<string, DeviceShopInfo> = {
       label: "Biotron Starter Kit",
       url: `${SHOP_URL}/products/biotron-starter-kit`,
     },
+    extra: { label: "USB-C data cable", url: `${SHOP_URL}/products/usb-c-cable-1m` },
     boxAnchor: "biotron",
   },
   orbita: {
@@ -120,5 +123,5 @@ export const DEVICE_SHOP: Record<string, DeviceShopInfo> = {
   },
 };
 
-/** The three devices shown first on the homepage. */
-export const HOME_CHOICES = ["touchme", "playtron", "biotron"] as const;
+/** The devices shown on the homepage and at the top of the comparison page. */
+export const HOME_CHOICES = ["touchme", "playtron", "biotron", "orbita"] as const;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { localizedPath, type Lang } from "@/lib/i18n";
-import { DEVICE_SHOP, withHelpUtm } from "@/lib/shop";
+import { DEVICE_SHOP, HOME_CHOICES, withHelpUtm } from "@/lib/shop";
+import { DeviceChoices } from "@/components/DeviceChoices";
 
 /**
  * "Do not have one yet?" block at the top of a device page: what the device
@@ -14,7 +15,16 @@ export function BuyBox({ lang, slug }: { lang: Lang; slug: string }) {
   const d = DEVICE_SHOP[slug];
 
   if (!d) {
-    if (slug === "compare") return null;
+    if (slug === "compare") {
+      return (
+        <aside aria-label="Where to buy" data-pagefind-ignore className="mt-5">
+          <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-soft">
+            Each device in the shop
+          </div>
+          <DeviceChoices lang={lang} slugs={HOME_CHOICES} helpPath={helpPath} />
+        </aside>
+      );
+    }
     return (
       <p className="mt-4 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-soft">
         <Link href={lp("/devices/compare/")} className="text-accent hover:underline">
@@ -39,6 +49,7 @@ export function BuyBox({ lang, slug }: { lang: Lang; slug: string }) {
         </p>
         <a
           href={withHelpUtm(d.product, helpPath)}
+          data-shop-placement="buy-box"
           className="inline-flex min-h-[44px] shrink-0 items-center justify-center border-[1.5px] border-rule bg-ink px-4 py-2 font-mono text-[13px] uppercase tracking-[0.06em] text-white transition hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-block-sm"
         >
           See {d.name} in the shop →
@@ -50,6 +61,14 @@ export function BuyBox({ lang, slug }: { lang: Lang; slug: string }) {
             {d.bundle.label}
           </a>
         )}
+        {d.extra && (
+          <a href={withHelpUtm(d.extra.url, helpPath)} className="text-accent hover:underline">
+            {d.extra.label}
+          </a>
+        )}
+        <Link href={lp("/software/mobile/")} className="text-accent hover:underline">
+          Works with my phone?
+        </Link>
         <Link
           href={`${lp("/getting-started/whats-in-the-box/")}#${d.boxAnchor}`}
           className="text-accent hover:underline"

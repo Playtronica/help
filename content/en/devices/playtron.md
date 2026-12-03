@@ -23,6 +23,8 @@ Playtron turns any conductive object into a piano key. Clip alligator wires to f
 
 {{ youtube: ibQuzjFUJd4 title="How to connect Playtron — Playtronica tutorial" }}
 
+<p><a class="shop-btn" href="https://shop.playtronica.com/products/playtron">See Playtron in the shop →</a></p>
+
 ## Grounding — the one thing to understand first
 
 **Without grounding, Playtron does not play.** This is the single most common reason new users think Playtron is broken. Grounding is not optional; it is how Playtron works.

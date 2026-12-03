@@ -211,7 +211,7 @@ function WhatsAppFeedbackInner() {
           className="fixed right-3 bottom-[136px] z-40 flex h-10 items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink shadow-block-sm transition hover:border-accent hover:bg-accent hover:text-bg md:bottom-16 md:h-11 md:px-4"
         >
           <span aria-hidden="true">📝</span>
-          <span>What&rsquo;s missing?</span>
+          <span className="hidden md:inline">What&rsquo;s missing?</span>
         </button>
       )}
 

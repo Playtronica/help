@@ -345,3 +345,33 @@ button {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ─── Shop button inside an article (under the demo video) */
+.prose-pl a.shop-btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border: 1.5px solid theme("colors.rule");
+  background: theme("colors.ink");
+  padding: 0.5rem 1rem;
+  color: #fff;
+  font-family: theme("fontFamily.mono");
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.prose-pl a.shop-btn:hover {
+  background: theme("colors.accent");
+  border-color: theme("colors.accent");
+}
+
+/* ─── Same-page jump: show where the reader landed (task cards on device pages) */
+@keyframes pl-target-flash {
+  from { background-color: theme("colors.hl"); }
+  to { background-color: transparent; }
+}
+.prose-pl h2:target,
+.prose-pl h3:target {
+  animation: pl-target-flash 1.6s ease-out 1;
+}
