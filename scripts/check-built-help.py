@@ -2,6 +2,7 @@
 """Fail a static Help build when customer-critical assets are missing."""
 
 from pathlib import Path
+from urllib.parse import unquote
 import json
 import re
 
@@ -97,10 +98,62 @@ def main() -> int:
         if not (OUT / font_url.lstrip("/")).is_file():
             errors.append(f"built CSS requests missing font: {font_url}")
 
+    # Every internal link and file reference in every built page must resolve:
+    # a file in out/, a page (dir with index.html, or <path>.html), or a source
+    # in _redirects. This is what catches a language prefix on a file
+    # (/es/illustrations/…), on an English-only page (/de/education/quote/),
+    # and a link to a page that does not exist.
+    redirect_sources = set()
+    redirect_targets: dict[str, str] = {}
+    for line in (ROOT / "public/_redirects").read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if len(parts) >= 2 and parts[0].startswith("/"):
+            redirect_sources.add(parts[0].rstrip("/") or "/")
+            redirect_targets[parts[0].rstrip("/") or "/"] = parts[1]
+
+    def resolves(url_path: str) -> bool:
+        rel = unquote(url_path).lstrip("/")
+        target = OUT / rel
+        if target.is_file() or (target / "index.html").is_file():
+            return True
+        if rel and (OUT / f"{rel.rstrip('/')}.html").is_file():
+            return True
+        return (url_path.rstrip("/") or "/") in redirect_sources
+
+    link_ref = re.compile(r'(?:href|src)="((?:https://help\.playtronica\.com)?/[^"]*)"')
+    broken_links: dict[str, str] = {}
+    for page in OUT.rglob("*.html"):
+        html = page.read_text(encoding="utf-8", errors="replace")
+        for raw in set(link_ref.findall(html)):
+            ref = raw.replace("https://help.playtronica.com", "", 1).replace("&amp;", "&")
+            ref = re.split(r"[?#]", ref)[0]
+            if not ref.startswith("/") or ref.startswith("//"):
+                continue
+            if ref.startswith(("/cdn-cgi/", "/api/")):
+                continue  # served by Cloudflare / Pages Functions, not by the export
+            if not resolves(ref):
+                broken_links.setdefault(ref, str(page.relative_to(OUT)))
+    for ref, first_page in sorted(broken_links.items()):
+        errors.append(f"built page links to a missing page or file: {ref} (first seen in {first_page})")
+
+    # A redirect must never take over an address where a real page is built.
+    for src in sorted(redirect_sources):
+        if "*" in src or ":" in src or src == "/":
+            continue
+        if redirect_targets[src].startswith(src + "/"):
+            continue  # a section address sent on to its own landing page — intended
+        built = OUT / src.lstrip("/")
+        if built.is_file() or (built / "index.html").is_file():
+            errors.append(f"_redirects rule shadows a built page: {src}")
+
+    # The language banner must never cut "/de" out of "/devices".
+    for bad in OUT.rglob("vices"):
+        errors.append(f"broken language path in build output: {bad.relative_to(OUT)}")
+
     if errors:
         print("Built Help checks failed:\n- " + "\n- ".join(errors))
         return 1
-    print("Built Help checks OK: Pagefind, Biotron recovery, DAW clock and local font assets")
+    print("Built Help checks OK: Pagefind, Biotron recovery, DAW clock, local font assets and internal links")
     return 0
 
 

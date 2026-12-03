@@ -40,6 +40,25 @@
 /synths                         /software/online-synths/                301
 /online-synths                  /software/online-synths/                301
 
+# Old Super.so article URLs that still get traffic (GA4 "page not found",
+# 03.11–02.12.2026). Exact paths, with and without the trailing slash.
+/ableton/setting-up-ableton                                          /software/ableton/                   301
+/ableton/setting-up-ableton/                                         /software/ableton/                   301
+/ableton/using-my-own-sounds                                         /software/ableton/                   301
+/ableton/using-my-own-sounds/                                        /software/ableton/                   301
+/ableton/getting-groovy                                              /software/ableton/                   301
+/ableton/getting-groovy/                                             /software/ableton/                   301
+/ableton/midi-filters-and-generative-composition                     /software/ableton/                   301
+/ableton/midi-filters-and-generative-composition/                    /software/ableton/                   301
+/daws/koala-app                                                      /software/mobile/                    301
+/daws/koala-app/                                                     /software/mobile/                    301
+/daws/logic-pro-garage-band-and-fl-studio-1                          /software/logic-garageband/          301
+/daws/logic-pro-garage-band-and-fl-studio-1/                         /software/logic-garageband/          301
+/mobile/how-to-connect-touchme-or-playtron-to-your-mobile-devices2   /software/mobile/                    301
+/mobile/how-to-connect-touchme-or-playtron-to-your-mobile-devices2/  /software/mobile/                    301
+/software/connect                                                    /software/connecting/                301
+/software/connect/                                                   /software/connecting/                301
+
 # Orders / support
 /purchase                       /orders/track-your-order/               301
 /track-your-order               /orders/track-your-order/               301

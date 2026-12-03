@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dat
 
 ## [Unreleased]
 
+### Fixed / Added — language banner, file links in translations, old URLs, search and contact events (2026-12-03)
+- **Fixed — language banner:** on `/devices/*` the "read this page in your language" banner linked to `/de/vices/…` (404) because the prefix regex also ate the "/de" of "/devices". The banner now uses `switchLanguagePath` (`lib/i18n.ts`), which removes a language prefix only as a whole path segment.
+- **Fixed — files in translated pages:** links to files from `public/` (illustrations, the lesson PDF) got a language prefix in `/de|es|fr|ja/` pages (`/es/illustrations/biotron/biotron-top.svg` → 404). `localizeInternalLinks` (moved to `lib/i18n.ts`) leaves files alone. The same function no longer prefixes links to pages that exist in English only (`/education/quote/`, `/education/curriculum/`, `/education/standards/` → were `/de/education/quote/` 404). One dead link to a page that never existed (`/getting-started/browsers`) removed from `troubleshooting/touchme-not-recognized.md`. `scripts/check-built-help.py` now fails the build if any built page links to an internal page or file that is not in `out/` (and is not a `_redirects` source).
+- **Added — redirects:** 8 old Super.so article URLs (`/ableton/*`, `/daws/*`, `/mobile/*`, `/software/connect`) → nearest live article, in `public/_redirects`.
+- **Added — measurement, no visual change:** GA4 + Clarity events `search` (`search_term`, `results_count`) from the search box and `contact_click` (`method` = email / whatsapp, `page_path`) from one click listener in the layout (`components/ContactClickTracker.tsx`, `lib/analytics-events.ts`). Only the channel and the page are sent for a contact click — no address, number or message. A search term with an email or a long number is sent as `[redacted]`, and terms are cut to 60 characters. The language banner is hidden on English-only pages (schools portal forms); the build check fails if a redirect shadows a built page.
+- **Tests:** `npm run test:unit` (`tests/unit/`, plain `node --test`).
+- **Rollback:** `git revert` this commit, then push to `main`. Cloudflare Pages redeploys in 10–50 min.
+
 ### Removed — education portal prices and closed pilot (2026-11-12)
 - **What:** Class Pack prices (Starter €390, Class Pack 10 €1,380, Class Pack 30 €3,690, District from €15,000) and the closed Fall 2026 pilot removed from education.playtronica.com. Sets are now "Quote on request"; the quote form is unchanged. Andrey's decision 12.11 (P22 "Убрать", P8 "Да, выложить"). B2B prices now follow the B2B canon: website price excl. VAT, education discount.
 - **Where:** `app/education/*` (pilot and thanks-pilot pages deleted), `content/en/education/` (welcome, K-12 guide, 3 case studies), and 8 × 301 redirects for `/pilot`, `/thanks-pilot`, `/education/pilot`, `/education/thanks-pilot` → `/quote/` in `public/_redirects`.
