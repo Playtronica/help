@@ -68,3 +68,75 @@ export function langFromPath(path: string): Lang {
   if (m && isLang(m[1]) && m[1] !== DEFAULT_LANG) return m[1];
   return DEFAULT_LANG;
 }
+
+/**
+ * The same page in another language, starting from any pathname (prefixed or
+ * not). The prefix is only ever removed as a whole path segment — a naive
+ * `replace(/^\/(de|es|fr|ja)/, "")` also eats the "/de" of "/devices" and
+ * produced `/de/vices/touchme` (404) from the language banner.
+ *   switchLanguagePath("/devices/touchme", "de")     → "/de/devices/touchme"
+ *   switchLanguagePath("/es/devices/touchme", "de")  → "/de/devices/touchme"
+ *   switchLanguagePath("/de/devices/touchme", "en")  → "/devices/touchme"
+ */
+export function switchLanguagePath(pathname: string, lang: Lang): string {
+  return localizedPath(lang, canonicalPath(pathname || "/"));
+}
+
+/**
+ * True for a root-relative URL that points at a static file from `public/`
+ * (illustrations, PDFs, …) rather than at a page. Files exist once, at the
+ * root — there is no `/es/illustrations/…` — so they must never get a
+ * language prefix. Pages never have a file extension; files always do.
+ */
+export function isStaticAssetPath(href: string): boolean {
+  const pathOnly = href.split(/[?#]/)[0];
+  const last = pathOnly.split("/").pop() || "";
+  return STATIC_FILE_EXT.test(last);
+}
+
+// An explicit list, so a dotted slug such as `/firmware/v1.20` stays a page.
+const STATIC_FILE_EXT =
+  /\.(svg|png|jpe?g|gif|webp|avif|ico|pdf|txt|xml|json|csv|css|js|mp3|wav|ogg|mp4|webm|zip|mid|midi|woff2?|html?)$/i;
+
+/**
+ * Hand-written pages that exist in English only — no `/de/…` twin. The language
+ * banner must not offer a translation there, and links to them stay
+ * unprefixed. tests/unit/i18n.test.mjs keeps this list equal to what is in app/.
+ */
+export const ENGLISH_ONLY_ROUTES: readonly string[] = [
+  "/education/curriculum",
+  "/education/quote",
+  "/education/standards",
+  "/education/thanks-download",
+  "/education/thanks-quote",
+];
+
+export function isEnglishOnlyRoute(pathname: string): boolean {
+  const p = canonicalPath((pathname || "/").split(/[?#]/)[0]).replace(/\/+$/, "");
+  return ENGLISH_ONLY_ROUTES.includes(p);
+}
+
+/**
+ * Rewrite internal links inside rendered article HTML so they keep the reader
+ * in their language. `href="/devices/biotron/"` becomes `href="/de/devices/..."`.
+ * External links (https:, mailto:), in-page anchors (#...), links that already
+ * carry a language prefix, links to static files, and links to pages that
+ * exist in English only are left alone.
+ */
+export function localizeInternalLinks(
+  html: string,
+  lang: Lang,
+  /** Returns false for a page that exists in English only (no `/de/…` twin),
+   *  e.g. `/education/quote/`. Receives the path without query or hash. */
+  hasTranslation: (path: string) => boolean = () => true,
+): string {
+  if (lang === DEFAULT_LANG) return html;
+  return html.replace(/href="(\/[^"]*)"/g, (match, href: string) => {
+    if (href.startsWith("//")) return match; // protocol-relative — external
+    const pathOnly = href.split(/[?#]/)[0];
+    if (langFromPath(pathOnly) !== DEFAULT_LANG) return match; // already prefixed
+    if (isStaticAssetPath(href)) return match; // public/ file — root only
+    if (!hasTranslation(pathOnly)) return match; // English-only page
+    return `href="/${lang}${href}"`;
+  });
+}

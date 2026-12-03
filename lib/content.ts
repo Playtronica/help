@@ -5,7 +5,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
-import { DEFAULT_LANG, type Lang } from "./i18n";
+import { DEFAULT_LANG, localizeInternalLinks, type Lang } from "./i18n";
 
 export type Frontmatter = {
   title: string;
@@ -71,11 +71,44 @@ function readMarkdownFile(filePath: string, lang: Lang, isFallback: boolean): Pa
     .processSync(content)
     .toString();
   let html = postProcessHtml(rawHtml);
-  if (lang !== DEFAULT_LANG) html = localizeInternalLinks(html, lang);
+  if (lang !== DEFAULT_LANG) {
+    html = localizeInternalLinks(html, lang, (p) => hasTranslatedRoute(p, lang));
+  }
   const fm = data as Frontmatter;
   // Every Help → shop link carries utm_source=help and the page it came from.
   const taggedHtml = tagShopLinksInHtml(html, `/${fm.section}/${fm.slug}/`);
   return { ...fm, filePath, html: taggedHtml, lang, isFallback };
+}
+
+/**
+ * Does `/<lang><path>` exist? Every content page does (untranslated ones fall
+ * back to English), and so does every hand-written route that has a twin under
+ * `app/<lang>/`. A hand-written route that exists only at the root — today the
+ * education portal: `/education/quote/`, `/education/curriculum/`,
+ * `/education/standards/` — has no translated twin, so a link to it must stay
+ * unprefixed or it 404s.
+ */
+const translatedRouteCache = new Map<string, boolean>();
+function hasTranslatedRoute(routePath: string, lang: Lang): boolean {
+  const segments = routePath.split("/").filter(Boolean);
+  if (segments.length === 0) return true;
+  const key = `${lang}:${segments.join("/")}`;
+  const cached = translatedRouteCache.get(key);
+  if (cached !== undefined) return cached;
+
+  const appDir = path.join(process.cwd(), "app");
+  const hasPage = (...parts: string[]) => fs.existsSync(path.join(appDir, ...parts, "page.tsx"));
+  let result = true;
+  if (hasPage(...segments) && !hasPage(lang, ...segments)) {
+    // Root-only hand-written route — translated only if content also provides it.
+    const enRoot = contentRoot(DEFAULT_LANG);
+    result =
+      segments.length === 1
+        ? fs.existsSync(path.join(enRoot, segments[0]))
+        : segments.length === 2 && fs.existsSync(path.join(enRoot, segments[0], `${segments[1]}.md`));
+  }
+  translatedRouteCache.set(key, result);
+  return result;
 }
 
 // Static export renders hundreds of routes in the same worker. Components such
@@ -83,20 +116,6 @@ function readMarkdownFile(filePath: string, lang: Lang, isFallback: boolean): Pa
 // without an export-only cache that re-reads and re-renders every Markdown file
 // hundreds of times. Keep development uncached so content edits remain visible.
 const staticPagesCache = new Map<Lang, Page[]>();
-
-/**
- * Rewrite internal links inside rendered article HTML so they keep the reader
- * in their language. `href="/devices/biotron/"` becomes `href="/de/devices/..."`.
- * External links (https:, mailto:), in-page anchors (#...), and links that
- * already carry a language prefix are left alone.
- */
-function localizeInternalLinks(html: string, lang: Lang): string {
-  return html.replace(/href="(\/[^"]*)"/g, (match, href: string) => {
-    if (href.startsWith("//")) return match; // protocol-relative — external
-    if (/^\/(de|es|fr|ja)(\/|$)/.test(href)) return match; // already prefixed
-    return `href="/${lang}${href}"`;
-  });
-}
 
 // Lightweight HTML post-processor:
 //  1) Wrap every <table> in <div class="table-wrap"> so horizontal scroll lives
