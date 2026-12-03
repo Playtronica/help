@@ -77,7 +77,7 @@ export function MobileBottomNav() {
           <a
             href={withHelpUtm(SHOP_URL, pathname)}
             data-shop-placement="bottom-nav"
-            className="flex min-h-[52px] flex-col items-center gap-0.5 bg-ink px-2 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-bg"
+            className="flex min-h-[52px] flex-col items-center gap-0.5 px-2 py-2 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-soft"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>

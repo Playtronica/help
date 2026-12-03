@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { groupedNav, SECTION_TITLES } from "@/lib/content";
 import { localizedPath, type Lang } from "@/lib/i18n";
-import { HOME_CHOICES } from "@/lib/shop";
-import { DeviceChoices } from "@/components/DeviceChoices";
+import { HomeIntro } from "@/components/ShopChrome";
 
 // Section order on the homepage. Section titles stay English here — they are
 // design labels, localised in SECTION_TITLES lookups elsewhere.
@@ -48,47 +47,16 @@ export function HomeView({ lang }: { lang: Lang }) {
             anything.
           </span>
         </h1>
-        <div className="mt-6">
-          <h2 className="font-mono text-[13px] font-bold uppercase tracking-[0.1em]">
-            Before you pay
-          </h2>
-          <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
-            <PayPill href={lp("/orders/shipping-delivery/")} label="🚚 Delivery to my country" />
-            <PayPill href={lp("/orders/returns-refunds/")} label="↩️ Returns — 30 days" />
-            <PayPill href={lp("/software/mobile/")} label="📱 Works with my phone?" />
-            <PayPill href={lp("/getting-started/whats-in-the-box/")} label="📦 In the box · what else I need" />
-          </div>
-        </div>
-
-        <div className="mt-6">
-          <h2 className="font-mono text-[13px] font-bold uppercase tracking-[0.1em]">
-            Choosing a device?
-          </h2>
-          <div className="mt-3">
-            <DeviceChoices lang={lang} slugs={HOME_CHOICES} helpPath="/" />
-          </div>
-          <div className="mt-3">
-            <Link
-              href={lp("/devices/compare/")}
-              className="inline-flex min-h-[44px] items-center border-[1.5px] border-rule bg-hl px-3 py-1.5 text-[14px] font-bold transition hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-block-sm"
-            >
-              📊 Compare all devices →
-            </Link>
-          </div>
-        </div>
-
-        <h2 className="mt-7 font-mono text-[13px] font-bold uppercase tracking-[0.1em]">
-          Already have a device?
-        </h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <QuickPill href={lp("/orders/track-your-order/")} label="📦 Track my order" />
-          <QuickPill href={lp("/orders/invoice-vat/")} label="🧾 Invoice & VAT" />
-          <QuickPill href={lp("/getting-started/got-it-as-a-gift/")} label="🎁 Got it as a gift?" />
-          <QuickPill href={lp("/troubleshooting/hub/")} label="🔧 Not working?" />
-        </div>
-        <p className="mt-5 max-w-[56ch] text-[15px] leading-relaxed text-ink-soft">
-          Everything you need to make music from plants, water, fruit, your hands. Find what you need in two clicks — or zero, using the search above.
-        </p>
+        <HomeIntro
+          owner={
+            <div className="mt-5 flex flex-wrap gap-2">
+              <QuickPill href={lp("/orders/track-your-order/")} label="📦 Track my order" />
+              <QuickPill href={lp("/orders/invoice-vat/")} label="🧾 Invoice & VAT" />
+              <QuickPill href={lp("/getting-started/got-it-as-a-gift/")} label="🎁 Got it as a gift?" />
+              <QuickPill href={lp("/troubleshooting/hub/")} label="🔧 Not working?" />
+            </div>
+          }
+        />
       </section>
 
       <div className="px-4 py-2 md:px-0 md:py-0">
@@ -145,17 +113,6 @@ export function HomeView({ lang }: { lang: Lang }) {
         })}
       </div>
     </div>
-  );
-}
-
-function PayPill({ href, label }: { href: string; label: string }) {
-  return (
-    <Link
-      href={href}
-      className="flex min-h-[48px] items-center border-[1.5px] border-rule bg-white px-3 py-2 text-[14px] font-bold leading-snug transition hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-block-sm"
-    >
-      {label}
-    </Link>
   );
 }
 

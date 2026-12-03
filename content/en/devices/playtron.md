@@ -23,7 +23,7 @@ Playtron turns any conductive object into a piano key. Clip alligator wires to f
 
 {{ youtube: ibQuzjFUJd4 title="How to connect Playtron — Playtronica tutorial" }}
 
-<p><a class="shop-btn" href="https://shop.playtronica.com/products/playtron">See Playtron in the shop →</a></p>
+[See Playtron in the shop →](https://shop.playtronica.com/products/playtron)
 
 ## Grounding — the one thing to understand first
 

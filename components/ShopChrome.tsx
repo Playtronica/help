@@ -1,18 +1,21 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { langFromPath, localizedPath } from "@/lib/i18n";
 import { DEVICE_SHOP, SHOP_HOST, SHOP_URL, withHelpUtm } from "@/lib/shop";
 
 /**
- * The way back to the shop, on every page:
- *  - <ShopHeaderLink />  "Shop" button in the header;
- *  - <BackToShopBar />   "Back to TouchMe in the shop" when the visitor came
- *                        from a shop page (document.referrer), kept for the
- *                        browser tab session;
- *  - <ShopClickTracker /> one GA4 event for every Help → shop click.
+ * The way back to the shop.
+ *
+ * A visitor who arrives from shop.playtronica.com (document.referrer) is a
+ * buyer with a question: they get one filled bar "Back to <product> in the
+ * shop" and the buyer's links. Everyone else gets the owner's view. The two
+ * are never shown together, and a screen has one filled button.
  */
 
 const STORAGE_KEY = "pl-shop-return";
+const LINK = "text-accent hover:underline";
 
 type ShopReturn = { href: string; label: string };
 
@@ -42,23 +45,9 @@ export function shopReturnFromReferrer(referrer: string): ShopReturn | null {
   return { href: `${SHOP_URL}${path}`, label: "Back to the shop" };
 }
 
-export function ShopHeaderLink() {
-  const pathname = usePathname() || "/";
-  return (
-    <a
-      href={withHelpUtm(SHOP_URL, pathname)}
-      data-shop-placement="header"
-      className="hidden min-h-[36px] items-center whitespace-nowrap border-[1.5px] border-ink bg-ink md:inline-flex px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.06em] text-bg transition hover:border-accent hover:bg-accent"
-    >
-      Shop ↗
-    </a>
-  );
-}
-
-export function BackToShopBar() {
-  const pathname = usePathname() || "/";
+/** Where the visitor came from in the shop, or null. Kept for the browser tab. */
+function useShopReturn(): ShopReturn | null {
   const [target, setTarget] = useState<ShopReturn | null>(null);
-
   useEffect(() => {
     let found: ShopReturn | null = null;
     try {
@@ -71,20 +60,128 @@ export function BackToShopBar() {
         if (saved && shopReturnFromReferrer(saved.href)) found = saved;
       }
     } catch {
-      // Storage blocked — the bar shows on the landing page only.
+      // Storage blocked — the buyer's view shows on the landing page only.
     }
     setTarget(found);
   }, []);
+  return target;
+}
 
+/** Quiet "Shop" link in the header (desktop). */
+export function ShopHeaderLink() {
+  const pathname = usePathname() || "/";
+  return (
+    <a
+      href={withHelpUtm(SHOP_URL, pathname)}
+      data-shop-placement="header"
+      className="hidden whitespace-nowrap px-1 font-mono text-[12px] uppercase tracking-[0.06em] text-ink hover:text-accent md:inline-block"
+    >
+      Shop ↗
+    </a>
+  );
+}
+
+/** The one filled element for a visitor who came from the shop. */
+export function BackToShopBar() {
+  const pathname = usePathname() || "/";
+  const target = useShopReturn();
   if (!target) return null;
   return (
     <a
       href={withHelpUtm(target.href, pathname)}
       data-shop-placement="back-bar"
-      className="block bg-ink px-4 py-2.5 text-[14px] font-bold text-bg hover:bg-accent"
+      className="block bg-ink px-4 py-3 text-[15px] font-bold text-bg hover:bg-accent"
     >
       <span className="mx-auto block max-w-6xl">← {target.label}</span>
     </a>
+  );
+}
+
+/**
+ * Home, under the headline. From the shop: the answers a buyer needs before
+ * paying, as one line of links. Otherwise: `owner` (the owner shortcuts).
+ */
+export function HomeIntro({ owner }: { owner: React.ReactNode }) {
+  const pathname = usePathname() || "/";
+  const lp = (path: string) => localizedPath(langFromPath(pathname), path);
+  const fromShop = useShopReturn() !== null;
+  const compare = (
+    <Link href={lp("/devices/compare/")} className={`${LINK} font-semibold`}>
+      Compare devices →
+    </Link>
+  );
+  if (!fromShop) {
+    return (
+      <>
+        {owner}
+        <p className="mt-5 text-[16px] leading-relaxed">
+          <span className="text-ink-soft">Choosing a device?</span> {compare}
+        </p>
+      </>
+    );
+  }
+  return (
+    <div className="mt-5 space-y-2 text-[16px] leading-relaxed">
+      <p>
+        <span className="text-ink-soft">Before you pay:</span>{" "}
+        <Link href={lp("/orders/shipping-delivery/")} className={`${LINK} font-semibold`}>Delivery</Link>
+        {" · "}
+        <Link href={lp("/orders/returns-refunds/")} className={`${LINK} font-semibold`}>Returns</Link>
+        {" · "}
+        <Link href={lp("/software/mobile/")} className={`${LINK} font-semibold`}>Phone</Link>
+        {" · "}
+        <Link href={lp("/getting-started/whats-in-the-box/")} className={`${LINK} font-semibold`}>In the box</Link>
+      </p>
+      <p>
+        <span className="text-ink-soft">Not sure which device?</span> {compare}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * One line at the top of a main device page. From the shop the back bar is
+ * the button, so the line is links only; otherwise it carries the one shop
+ * button of the screen.
+ */
+export function DeviceShopLine({ slug }: { slug: string }) {
+  const pathname = usePathname() || "/";
+  const lp = (path: string) => localizedPath(langFromPath(pathname), path);
+  const fromShop = useShopReturn() !== null;
+  const d = DEVICE_SHOP[slug];
+  if (!d) return null;
+  const helpPath = `/devices/${slug}/`;
+  return (
+    <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px]" data-pagefind-ignore>
+      {!fromShop && (
+        <a
+          href={withHelpUtm(d.product, helpPath)}
+          data-shop-placement="device-line"
+          className="inline-flex min-h-[44px] items-center whitespace-nowrap bg-ink px-4 py-2 font-mono text-[13px] uppercase tracking-[0.06em] text-white hover:bg-accent"
+        >
+          See {d.name} in the shop →
+        </a>
+      )}
+      <span>
+        <Link href={`${lp("/getting-started/whats-in-the-box/")}#${d.boxAnchor}`} className={LINK}>
+          In the box
+        </Link>
+        {d.extra && (
+          <>
+            {" · "}
+            <a href={withHelpUtm(d.extra.url, helpPath)} className={LINK}>{d.extra.label}</a>
+          </>
+        )}
+        {fromShop && (
+          <>
+            {" · "}
+            <Link href={lp("/software/mobile/")} className={LINK}>Works with my phone?</Link>
+          </>
+        )}
+        {" · "}
+        <Link href={lp("/devices/compare/")} className={LINK}>Compare devices</Link>
+      </span>
+    </p>
   );
 }
 

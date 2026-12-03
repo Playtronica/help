@@ -39,7 +39,7 @@ The music does not come from the device. The music comes from the connection bet
 
 {{ youtube: lXe4WExMyeM title="TouchMe explained — official Playtronica demo" }}
 
-<p><a class="shop-btn" href="https://shop.playtronica.com/products/touchme">See TouchMe in the shop →</a></p>
+[See TouchMe in the shop →](https://shop.playtronica.com/products/touchme)
 
 ## Three ways to play
 
