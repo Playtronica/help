@@ -179,6 +179,10 @@ function WhatsAppFeedbackInner() {
         </a>
       )}
 
+      {/* Phone: the idle button is NOT floating — it sits in the page flow at
+          the very end, so it never covers content (it used to overlap tiles and
+          text, 03.12.2026). It floats only from md up, and on phone only while
+          text is selected ("Send selection"). */}
       {/* Floating button — selection-aware.
           When the user has selected text, this becomes a direct WhatsApp link
           carrying that selection. The tooltip over the selection is the desktop-
@@ -208,10 +212,10 @@ function WhatsAppFeedbackInner() {
             setModalOpen(true);
           }}
           aria-label="What's missing here?"
-          className="fixed right-3 bottom-[136px] z-40 flex h-10 items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink shadow-block-sm transition hover:border-accent hover:bg-accent hover:text-bg md:bottom-16 md:h-11 md:px-4"
+          className="mx-auto mb-4 mt-2 flex h-10 w-fit items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink transition hover:border-accent hover:bg-accent hover:text-bg md:fixed md:bottom-16 md:right-3 md:z-40 md:m-0 md:h-11 md:px-4 md:shadow-block-sm"
         >
           <span aria-hidden="true">📝</span>
-          <span className="hidden md:inline">What&rsquo;s missing?</span>
+          <span>What&rsquo;s missing?</span>
         </button>
       )}
 
