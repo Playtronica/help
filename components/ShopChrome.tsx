@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { langFromPath, localizedPath } from "@/lib/i18n";
+import { canonicalPath, langFromPath, localizedPath } from "@/lib/i18n";
 import { DEVICE_SHOP, SHOP_HOST, SHOP_URL, withHelpUtm } from "@/lib/shop";
 
 /**
@@ -45,19 +45,29 @@ export function shopReturnFromReferrer(referrer: string): ShopReturn | null {
   return { href: `${SHOP_URL}${path}`, label: "Back to the shop" };
 }
 
+/**
+ * `?from=<product handle>` on the landing URL names the product page exactly.
+ * Browsers send only the origin as the cross-origin referrer, so without this
+ * parameter (set by the shop theme) we know "from the shop", not which product.
+ */
+function shopReturnFromQuery(search: string): ShopReturn | null {
+  const handle = new URLSearchParams(search).get("from");
+  if (!handle || !/^[a-z0-9][a-z0-9-]{0,80}$/.test(handle)) return null;
+  return shopReturnFromReferrer(`${SHOP_URL}/products/${handle}`);
+}
+
 /** Where the visitor came from in the shop, or null. Kept for the browser tab. */
 function useShopReturn(): ShopReturn | null {
   const [target, setTarget] = useState<ShopReturn | null>(null);
   useEffect(() => {
     let found: ShopReturn | null = null;
     try {
-      found = shopReturnFromReferrer(document.referrer);
+      found = shopReturnFromQuery(window.location.search) || shopReturnFromReferrer(document.referrer);
       if (found) {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(found));
+        sessionStorage.setItem(STORAGE_KEY, found.href);
       } else {
-        const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null") as ShopReturn | null;
-        // Trust the stored target only if it still points at the shop.
-        if (saved && shopReturnFromReferrer(saved.href)) found = saved;
+        // Rebuild from the stored address: never trust a stored label.
+        found = shopReturnFromReferrer(sessionStorage.getItem(STORAGE_KEY) || "");
       }
     } catch {
       // Storage blocked — the buyer's view shows on the landing page only.
@@ -84,8 +94,13 @@ export function ShopHeaderLink() {
 /** The one filled element for a visitor who came from the shop. */
 export function BackToShopBar() {
   const pathname = usePathname() || "/";
-  const target = useShopReturn();
+  let target = useShopReturn();
   if (!target) return null;
+  // The shop told us only "from the shop". On a device page, that device is the product.
+  const device = DEVICE_SHOP[canonicalPath(pathname).match(/^\/devices\/([^/]+)\/?$/)?.[1] || ""];
+  if (device && target.href === `${SHOP_URL}/`) {
+    target = { href: device.product, label: `Back to ${device.name} in the shop` };
+  }
   return (
     <a
       href={withHelpUtm(target.href, pathname)}
@@ -169,7 +184,7 @@ export function DeviceShopLine({ slug }: { slug: string }) {
         {d.extra && (
           <>
             {" · "}
-            <a href={withHelpUtm(d.extra.url, helpPath)} className={LINK}>{d.extra.label}</a>
+            <Link href={lp(d.extra.path)} className={LINK}>{d.extra.label}</Link>
           </>
         )}
         {fromShop && (
@@ -207,8 +222,16 @@ export function ShopClickTracker() {
         transport_type: "beacon",
       });
     };
+    // auxclick: middle button opens the shop in a new tab.
+    const onAux = (e: MouseEvent) => {
+      if (e.button === 1) onClick(e);
+    };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    document.addEventListener("auxclick", onAux);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("auxclick", onAux);
+    };
   }, []);
   return null;
 }

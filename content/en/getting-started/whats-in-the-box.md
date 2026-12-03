@@ -41,7 +41,7 @@ You will need a computer with **Chrome** installed to use a Playtronica device i
 - **Quick-start card.**
 - [See Biotron in the shop](https://shop.playtronica.com/products/biotron).
 
-> ℹ️ **A USB cable is not included.** You will need a USB cable that matches Biotron's port and your computer. The shop has a [USB-C data cable](https://shop.playtronica.com/products/usb-c-cable-1m).
+> ℹ️ **A USB cable is not included.** You will need a USB cable that matches Biotron's port and your computer. See [Accessories](/getting-started/accessories/#cables) for the cable options.
 
 ## 🌀 Orbita
 

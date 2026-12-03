@@ -49,7 +49,7 @@ export function tagShopLinksInHtml(html: string, helpPath: string): string {
   return html.replace(
     /href="(https?:\/\/shop\.playtronica\.com[^"]*)"/g,
     (_match, href: string) => {
-      const tagged = withHelpUtm(href.replace(/&amp;/g, "&"), helpPath);
+      const tagged = withHelpUtm(href.replace(/&(amp|#x26|#38);/gi, "&"), helpPath);
       return `href="${tagged.replace(/&/g, "&amp;")}"`;
     },
   );
@@ -61,8 +61,8 @@ export type DeviceShopInfo = {
   product: string;
   /** Anchor of the device on /getting-started/whats-in-the-box/. */
   boxAnchor: string;
-  /** One more link the buyer of this device needs before paying. */
-  extra?: { label: string; url: string };
+  /** One more Help page the buyer of this device needs before paying. */
+  extra?: { label: string; path: string };
 };
 
 /** The four main devices. Their Help pages get the one-line shop row. */
@@ -73,8 +73,9 @@ export const DEVICE_SHOP: Record<string, DeviceShopInfo> = {
     name: "Biotron",
     product: `${SHOP_URL}/products/biotron`,
     boxAnchor: "biotron",
-    // Biotron ships without a USB cable (whats-in-the-box.md).
-    extra: { label: "USB-C data cable", url: `${SHOP_URL}/products/usb-c-cable-1m` },
+    // Biotron ships without a USB cable (whats-in-the-box.md); which cable
+    // fits depends on the computer, so link to the cables guide, not one product.
+    extra: { label: "USB cable not included", path: "/getting-started/accessories/#cables" },
   },
   orbita: { name: "Orbita", product: `${SHOP_URL}/products/orbita`, boxAnchor: "orbita" },
 };
