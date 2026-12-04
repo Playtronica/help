@@ -66,7 +66,7 @@ Write to **collaboration@playtronica.com** with the subject `Press — [outlet n
 
 ## Ask the community
 
-> 🤝 **For non-press questions about live and installation work**, see the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) (4,400 members) or the [community page](/site/community/).
+> 🤝 **For non-press questions about live and installation work**, see the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) or the [community page](/site/community/).
 
 ## Still stuck
 

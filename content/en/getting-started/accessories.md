@@ -17,7 +17,7 @@ Every Playtronica device works out of the box. The accessories on this page are 
 
 ## Cables
 
-Every device ships with the USB cable it needs. These are spares, replacements, longer runs, or the right end if you have a non-default port.
+TouchMe, Playtron and Orbita ship with a USB cable. Biotron and Scales ship without one — you need a USB-C data cable. These are cables for that, plus spares, replacements, longer runs, or the right end if you have a non-default port.
 
 ### USB-C to USB-A — 1 m
 
@@ -102,7 +102,7 @@ A biodegradable plastic case sized for Playtron, illustrated by Aglaya Demidenko
 
 [Playtron Case](https://shop.playtronica.com/products/case-for-midi-controller-playtron) — €20.00
 
-> ℹ️ **Stock note.** The case is produced in small runs. If it is sold out, the next batch usually lands in 2 to 4 weeks. Email support@playtronica.com with the subject `Stock — Playtron case` for the next ship date.
+> ℹ️ **Stock note.** The case is produced in small runs. If it is sold out, use the **Notify me** button on the product page.
 
 ## Wearables and small editions
 
@@ -174,7 +174,7 @@ A digital gift card in €50, €100, €200, and €500 denominations. Delivere
 
 ## Ask the community
 
-> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) has 4,400 members and is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
+> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
 
 ## Still stuck
 

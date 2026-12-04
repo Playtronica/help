@@ -98,7 +98,7 @@ measurement of plant physiology.
 
 - [Patches for skin and plants](https://shop.playtronica.com/products/patches-for-skin-and-plants) — for narrow or waxy leaves and body contact.
 - [USB-C data cable](https://shop.playtronica.com/products/usb-c-cable-1m) — Biotron needs data, not power only.
-- [Biotron Starter Kit](https://shop.playtronica.com/products/biotron-starter-kit) — Biotron, cable, and accessories.
+- [Biotron Starter Kit](https://shop.playtronica.com/products/biotron-starter-kit) — Biotron and accessories. Add a USB-C data cable if you do not have one.
 
 ## Fix a problem
 

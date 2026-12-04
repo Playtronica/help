@@ -39,7 +39,7 @@ Email is the right channel for every situation. Pick the topic below — each li
 
 ### 🛡️ Warranty claim
 
-[support@playtronica.com](mailto:support@playtronica.com?subject=Warranty%20%23%5Byour%20order%20number%5D) — 1-year warranty on manufacturing defects. Include order number + a photo or short video of the issue. [Full warranty page](/orders/warranty-repair/).
+[support@playtronica.com](mailto:support@playtronica.com?subject=Warranty%20%23%5Byour%20order%20number%5D) — manufacturing defects are covered by the legal warranty of your country (EU: 2 years). Include order number + a photo or short video of the issue. [Full warranty page](/orders/warranty-repair/).
 
 ### 🏢 B2B, bulk, schools, museums
 

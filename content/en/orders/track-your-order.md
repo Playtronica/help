@@ -14,10 +14,12 @@ emoji: 🔍
 
 Your tracking link is in the order confirmation email. Search your inbox for **"Playtronica"** and **"shipped"** — that email has a one-click tracking link. If you cannot find the email, see "I lost my tracking number" below.
 
-Two carriers ship Playtronica orders:
+Two fulfilment centres ship Playtronica orders:
 
-- **EU orders** ship from the Netherlands with **ShipBob**. Typical delivery: **3 to 7 business days** after shipment.
-- **International orders** (US, Canada, UK, Asia-Pacific, all other regions) ship from Hong Kong with **Floship**. Typical delivery: **7 to 14 business days** for the US and Canada, **5 to 10 business days** for Asia-Pacific.
+- **The Netherlands** — EU orders, plus Canada, Israel and a few neighbouring countries.
+- **Hong Kong** — the US, the UK, Asia-Pacific and all other regions.
+
+Delivery times are carrier estimates, as shown at checkout. See [Shipping and delivery](/orders/shipping-delivery/).
 
 The first 24 to 48 hours after we ship can show no updates. The carrier may not scan the package until it reaches the first regional hub. This is normal.
 
@@ -44,7 +46,7 @@ Write to **support@playtronica.com** with the subject `Tracking #[your order num
 
 1. **Wait 24 hours.** About 1 in 50 packages marked "delivered" actually arrive the next day. Drivers sometimes scan ahead.
 2. **Check obvious locations:** front desk, neighbour, building reception, parcel locker. Carriers in the EU often leave packages with the closest available person if the recipient is not home.
-3. **If the package is still missing the next day**, write to **support@playtronica.com** with the subject `Lost #[your order number]`. We open a carrier claim within 24 hours. If the carrier cannot locate the package, we ship a replacement.
+3. **If the package is still missing the next day**, write to **support@playtronica.com** with the subject `Lost #[your order number]`. We open a carrier claim within 24 hours. If the carrier cannot locate the package, support will look into it and suggest options.
 
 ## I lost my tracking number
 
@@ -64,7 +66,7 @@ If the package has already shipped, some carriers allow rerouting mid-transit. E
 
 ## Ask the community
 
-> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). 4,400 members, peer support. See [the community page](/site/community/) for what to ask there.
+> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). Peer support. See [the community page](/site/community/) for what to ask there.
 >
 > **This page is for order issues** — tracking, returns, refunds, invoices, warranty. The community cannot help with those. Use the email below.
 

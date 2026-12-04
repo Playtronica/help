@@ -50,7 +50,7 @@ The price at checkout includes the product and shipping. **For EU customers, VAT
 
 ## Ask the community
 
-> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). 4,400 members, peer support. See [the community page](/site/community/) for what to ask there.
+> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). Peer support. See [the community page](/site/community/) for what to ask there.
 >
 > **This page is for order issues** — tracking, returns, refunds, invoices, warranty. The community cannot help with those. Use the email below.
 

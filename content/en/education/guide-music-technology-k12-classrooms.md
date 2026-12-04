@@ -383,7 +383,7 @@ If you've read this far and you're thinking about bringing music technology into
 - **[Lesson 1 PDF download](/education/playtronica-lesson-1.pdf)** — print-ready K-2 lesson on touch and conductivity. Teach it tomorrow with no Playtronica devices — bring fruit, foil, and a multimeter to demonstrate the concept of conduction. Then upgrade to TouchMe if it lands.
 - **[Standards alignment map](/education/standards/)** — lesson-by-lesson NCAS / UK MMC / NGSS / ISTE citations. Useful for curriculum review boards.
 - **[5 free lessons in full](/education/curriculum/)** — Lessons 1-5 from our 15-lesson curriculum. Free, CC-BY-4.0 licensed. Use them as-is, modify them, take them to your colleagues.
-- **Talk to Andrey** — founder of Playtronica reads every email. [manirko@playtronica.com](mailto:manirko@playtronica.com). Reply within 1 business day. No sales pitch unless you ask for one.
+- **Talk to us** — [collaboration@playtronica.com](mailto:collaboration@playtronica.com). Reply within 1 business day. No sales pitch unless you ask for one.
 
 ---
 
@@ -406,6 +406,6 @@ This guide is written by Playtronica. We make hardware. We profit when classroom
 
 This guide is **not** a comprehensive review of every music-technology product on the market. It's a synthesis of what we've learned working with thousands of classrooms, what the standards documents actually say, and what the failure modes look like in real schools. We've tried to be honest about what music tech can and can't do — and where Playtronica fits in that landscape.
 
-If you find a factual error in this guide, email [manirko@playtronica.com](mailto:manirko@playtronica.com) and we'll fix it. If you teach a music-tech lesson that works really well and isn't in our curriculum, send it — we credit teachers and license under CC-BY-4.0. The goal here is to make music education better. The guide is one tool toward that goal. Your classroom is another. Use both.
+If you find a factual error in this guide, email [collaboration@playtronica.com](mailto:collaboration@playtronica.com) and we'll fix it. If you teach a music-tech lesson that works really well and isn't in our curriculum, send it — we credit teachers and license under CC-BY-4.0. The goal here is to make music education better. The guide is one tool toward that goal. Your classroom is another. Use both.
 
 **Last updated:** 2026-05-28. **Next review:** quarterly.

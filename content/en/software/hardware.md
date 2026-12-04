@@ -60,7 +60,7 @@ Playtronica devices output MIDI, not CV. To play a Eurorack rig, use a MIDI-to-C
 
 - **Befaco Voltio**, **Doepfer MCV4**, **Korg SQ-64**, **Polyend Poly 2** — all accept MIDI over USB host or DIN, and output CV plus gate.
 - Plug the Playtronica device into the interface's USB host port, or use a USB-host adapter for DIN. Patch the CV and Gate outputs to your oscillator and envelope.
-- Playtron's 16 alligator pins all send on MIDI channel 1 by default. To split them across multiple voices, set per-pin channels at [settings.playtronica.com/#/playtron](https://settings.playtronica.com/#/playtron).
+- Playtron's 16 alligator pins all send on one MIDI channel for the whole device (channel 1 by default). Each pin has its own note, so to split them across voices, filter by note. Change the channel and notes at [settings.playtronica.com/#/playtron](https://settings.playtronica.com/#/playtron).
 
 ## Combinations we have seen work well
 
@@ -80,7 +80,7 @@ Playtronica devices output MIDI, not CV. To play a Eurorack rig, use a MIDI-to-C
 
 ## Ask the community
 
-> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) has 4,400 members and is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
+> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
 
 ## Still stuck
 

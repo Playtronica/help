@@ -3,7 +3,7 @@ title: "Warranty and repairs"
 slug: warranty-repair
 section: orders
 section_title: Orders & Support
-summary: "1-year warranty, the repair flow, and what is covered."
+summary: "Legal warranty for your country, the repair flow, and what is covered."
 order: 6
 segment: ["music-producer", "gift-recipient"]
 deflection_target: 60
@@ -12,7 +12,7 @@ last_edited: 2026-05-26
 emoji: 🛠️
 ---
 
-Every Playtronica device has a **1-year warranty** against manufacturing defects, starting from the delivery date.
+Every Playtronica device is covered against manufacturing defects for the **legal warranty period of your country**. In the EU, that is **2 years from delivery**. In the UK, the US and other countries, your rights under local consumer law apply.
 
 ## What is covered
 
@@ -36,7 +36,7 @@ Every Playtronica device has a **1-year warranty** against manufacturing defects
 
 ## Out-of-warranty repairs
 
-The device is more than a year old, or the damage is not covered by warranty. We still want to help. [Email support@playtronica.com](mailto:support@playtronica.com) with the subject `Out-of-warranty repair #[order number]`. In many cases we can offer repair guidance, spare parts, or a discounted replacement.
+The legal warranty period has ended, or the damage is not covered by warranty. We still want to help. [Email support@playtronica.com](mailto:support@playtronica.com) with the subject `Out-of-warranty repair #[order number]`. We will look at your case and suggest options.
 
 ## Related pages
 
@@ -46,7 +46,7 @@ The device is more than a year old, or the damage is not covered by warranty. We
 
 ## Ask the community
 
-> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). 4,400 members, peer support. See [the community page](/site/community/) for what to ask there.
+> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). Peer support. See [the community page](/site/community/) for what to ask there.
 >
 > **This page is for order issues** — tracking, returns, refunds, invoices, warranty. The community cannot help with those. Use the email below.
 

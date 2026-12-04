@@ -12,28 +12,32 @@ last_edited: 2026-12-03
 emoji: 🚚
 ---
 
-All orders ship within **1–2 business days** from one of two fulfilment centres. EU and North America orders ship from the Netherlands via UPS, DHL, or local post. Asia Pacific orders ship from Hong Kong via DHL or FedEx. Tracking is provided for every order.
+Orders ship in batches within a few business days from one of two fulfilment centres: the Netherlands or Hong Kong, depending on your country. Tracking is provided for every order.
 
 We ship globally from two fulfilment centres:
 
-- **Netherlands (ShipBob NL)** — for Europe and North America. Carriers: UPS, DHL, PostNL.
-- **Hong Kong (Floship)** — for Asia Pacific and the rest of the world. Carriers: DHL, FedEx.
+- **Netherlands** — for the EU, Canada, Israel, Iceland, Georgia and a few neighbouring countries.
+- **Hong Kong** — for the US, the UK, Switzerland, Norway, Asia Pacific and the rest of the world.
 
 ## Delivery times by region
 
-| Region | Warehouse | Delivery | Free shipping from |
-|---|---|---|---|
-| 🇪🇺 European Union | ShipBob Netherlands | 3–7 business days | €100 |
-| 🇬🇧 United Kingdom | ShipBob Netherlands | 5–10 business days | €100 |
-| 🇺🇸 United States | ShipBob Netherlands | 7–14 business days | €100 |
-| 🇨🇦 Canada | ShipBob Netherlands | 7–14 business days | €100 |
-| 🇮🇱 Israel / 🇬🇪 Georgia | ShipBob Netherlands | 5–10 business days | €100 |
-| 🌏 Asia Pacific | Floship Hong Kong | 5–10 business days | €100 |
-| 🌍 Rest of the world | Floship Hong Kong | 7–21 business days | Varies |
+Delivery times are carrier estimates, not guarantees. Checkout shows the options and estimates for your country.
+
+| Region | Ships from | Free shipping from €100 |
+|---|---|---|
+| 🇪🇺 European Union | Netherlands | Yes |
+| 🇬🇧 United Kingdom | Hong Kong | Yes |
+| 🇺🇸 United States | Hong Kong | Yes |
+| 🇨🇦 Canada | Netherlands | No — express only |
+| 🇮🇱 Israel / 🇬🇪 Georgia | Netherlands | No — express only |
+| 🌏 Asia Pacific | Hong Kong | In some countries — see checkout |
+| 🌍 Rest of the world | Hong Kong | See checkout |
+
+Orbita always ships at a paid rate.
 
 ## Processing time
 
-Orders are dispatched within **1 to 2 business days**. During Black Friday and holiday periods, processing may take **2 to 3 business days**. You receive a shipping confirmation email with a tracking link once the order leaves the warehouse.
+Orders ship in batches within a few business days. During Black Friday and holiday periods, processing can take longer. You receive a shipping confirmation email with a tracking link once the order leaves the warehouse.
 
 ## Customs and duties
 
@@ -50,7 +54,7 @@ Still choosing? [Compare all devices](/devices/compare/) side by side. To order,
 
 ## Ask the community
 
-> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). 4,400 members, peer support. See [the community page](/site/community/) for what to ask there.
+> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). Peer support. See [the community page](/site/community/) for what to ask there.
 >
 > **This page is for order issues** — tracking, returns, refunds, invoices, warranty. The community cannot help with those. Use the email below.
 

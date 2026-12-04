@@ -19,7 +19,7 @@ Five modes use the same gesture in different ways — a chord, an arpeggio, a dr
 
 > 🛠️ **Note for power users.** The full MIDI map, chaining details, and per-mode CC are below. Scales rewards exploration more than most instruments.
 
-> 🛒 **Don't have one yet?** [Buy Scales on shop.playtronica.com](https://shop.playtronica.com/products/midi-controller-scales) — four colour variants. Scales ships without a USB cable; see [Accessories](/getting-started/accessories/) for the matching part.
+> 🛒 **Don't have one yet?** [Buy Scales on shop.playtronica.com](https://shop.playtronica.com/products/scales) — four colour variants. Scales ships without a USB cable; see [Accessories](/getting-started/accessories/) for the matching part.
 
 ## Quick start
 
@@ -127,7 +127,7 @@ Scales ships without a USB cable — that is the one part you will need on day o
 
 ## Ask the community
 
-> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) has 4,400 members and is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
+> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
 
 ## Still stuck
 

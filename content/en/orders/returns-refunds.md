@@ -58,8 +58,7 @@ We issue the refund **within 10 business days** of receiving your return at the 
 | Payment method | Time after refund is issued |
 |---|---|
 | Credit or debit card | 3 to 10 business days |
-| Klarna, Apple Pay, Google Pay | Next business day |
-| PayPal | 1 to 2 business days |
+| Apple Pay, Google Pay | Same as the card behind them |
 
 If 15 business days have passed since our "refund issued" email and you still do not see the refund, [email us](mailto:support@playtronica.com) with the subject `Refund check #[order number]`. We will trace the payment.
 
@@ -71,7 +70,7 @@ If 15 business days have passed since our "refund issued" email and you still do
 
 ## Ask the community
 
-> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). 4,400 members, peer support. See [the community page](/site/community/) for what to ask there.
+> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). Peer support. See [the community page](/site/community/) for what to ask there.
 >
 > **This page is for order issues** — tracking, returns, refunds, invoices, warranty. The community cannot help with those. Use the email below.
 

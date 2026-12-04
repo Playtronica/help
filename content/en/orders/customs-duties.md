@@ -20,11 +20,11 @@ If your order is shipping outside the European Union, your country's customs aut
 
 Playtronica ships from the Netherlands (EU orders) and Hong Kong (all other countries). For orders leaving the EU:
 
-- Our prices do not include VAT, import duties, or local taxes.
+- Outside the EU and the US, our prices do not include VAT, import duties, or local taxes. For regular orders to the US, tax is already included in the price at checkout.
 - These charges are set by your country's government, not by us.
 - We have no way to predict the exact amount in advance — it varies by country, product type, and declared value.
 
-This applies whether you pay by card, PayPal, or any other method. The shipping fee you paid at checkout does not cover customs duties.
+This applies whatever payment method you use. The shipping fee you paid at checkout does not cover customs duties.
 
 We note on every product page: *"For the rest of the world, our prices do not include VAT, import duties, or other taxes and charges. You may be charged customs duties and taxes in accordance with the laws of your country."*
 
@@ -73,7 +73,7 @@ These are patterns we see regularly in support tickets — not official guidance
 | **Canada** | UPS charges brokerage fees + GST/HST. CBSA may inspect. | UPS Canada, 1-800-742-5877 |
 | **Mexico** | FedEx or DHL collect customs fees in MXN. One recent order: MXN 1,036.50. | Your local FedEx or DHL office |
 | **Saudi Arabia** | ZATCA applies VAT (15%) on imports. DHL usually handles clearance. | DHL Saudi Arabia |
-| **USA** | De minimis threshold is $800. Orders below this usually clear without duty. Orders above may be held by FedEx/UPS for CBP clearance. | FedEx or UPS customs brokerage |
+| **USA** | Do not count on duty-free entry for low-value parcels. Tax is included in the price of regular orders; if a carrier asks you to pay, contact support first. | FedEx or UPS customs brokerage |
 | **Japan** | Japan Post holds parcels; you receive a notice to visit your local post office. | Japan Post tracking + local branch |
 | **Australia** | GST (10%) applies to most imported goods. Usually collected by Australia Post or DHL. | Australia Post or DHL Australia |
 | **Colombia / Brazil / India** | High customs scrutiny. Expect duties and, in some cases, a requirement to provide a local tax ID. | Your national customs authority or courier |
@@ -121,7 +121,7 @@ If you miss the payment deadline and the carrier returns the parcel:
 
 1. Email us at [support@playtronica.com](mailto:support@playtronica.com) with your order number.
 2. We'll confirm receipt once the parcel arrives at our warehouse (this can take 2–4 weeks).
-3. We'll offer you: **reship** (you pay customs again on arrival) or **full refund** minus the original shipping cost.
+3. Support will look into your case and suggest options. A reshipped parcel can be charged customs again on arrival.
 
 We will not leave you without a resolution. It just takes a bit of time once a parcel is in return transit.
 

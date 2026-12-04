@@ -2,7 +2,7 @@
 title: "Case study — Hochschule für Musik Trossingen"
 slug: case-study-hochschule-trossingen
 section: education
-summary: "How Germany's Hochschule für Musik Trossingen integrates Playtronica into its music-technology and MIDI research programs. Two orders, €1,580, faculty + lecturer use."
+summary: "How Germany's Hochschule für Musik Trossingen integrates Playtronica into its music-technology and MIDI research programs. Two orders, faculty + lecturer use."
 segment: ["education", "b2b", "international"]
 deflection_target: 0
 order: 22
@@ -15,7 +15,7 @@ case_study_location: "Trossingen, Baden-Württemberg, Germany"
 case_study_sector: "Conservatory + music-technology research"
 ---
 
-> **At a glance.** Institution: Hochschule für Musik Trossingen, Baden-Württemberg, Germany. Sector: conservatory + music-technology research. Devices: TouchMe, Playtron, Biotron and accessories across two orders. Total: €1,580. Lecturer + research-lab use. Procurement-led ordering through dedicated MIDI research support account.
+> **At a glance.** Institution: Hochschule für Musik Trossingen, Baden-Württemberg, Germany. Sector: conservatory + music-technology research. Devices: TouchMe, Playtron, Biotron and accessories across two orders. Lecturer + research-lab use. Procurement-led ordering through dedicated MIDI research support account.
 
 ## Why Trossingen bought in
 
@@ -36,7 +36,7 @@ Two orders over time:
 - **First order (December 2021):** initial mixed kit — TouchMe + Playtron + Biotron + accessories. Used in lecturer's MIDI applied-research seminar.
 - **Second order (later):** additional units + replenishment patches. The decision to re-order came from real classroom use, not from a sales push.
 
-Total: €1,580 — modest by university procurement standards, but the *repeat* matters more than the *size*. Conservatories don't repeat orders unless the first one earned the cabinet space.
+The *repeat* matters more than the *size*. Conservatories don't repeat orders unless the first one earned the cabinet space.
 
 ## What we know about their use
 

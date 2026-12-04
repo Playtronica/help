@@ -72,7 +72,7 @@ If your organization cannot recover VAT, or you need a purchase at 0% VAT, ask u
 
 ## I need a quote before buying (B2B)
 
-For business or institutional purchases of **10 units or more**, we issue a formal quote. [Email collaboration@playtronica.com](mailto:collaboration@playtronica.com) with the subject `Quote — [your organization name]`. Tell us what you want and how many.
+For business or institutional purchases, we issue a formal quote. [Email collaboration@playtronica.com](mailto:collaboration@playtronica.com) with the subject `Quote — [your organization name]`. Tell us what you want and how many.
 
 We reply within 2 business days with a quote suitable for your purchase order.
 
@@ -98,7 +98,7 @@ We cannot predict the exact charge for your country. If you want certainty befor
 
 ## Ask the community
 
-> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). 4,400 members, peer support. See [the community page](/site/community/) for what to ask there.
+> 🤝 **For creative, MIDI, and performance questions** — ask the [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica). Peer support. See [the community page](/site/community/) for what to ask there.
 >
 > **This page is for order issues** — tracking, returns, refunds, invoices, warranty. The community cannot help with those. Use the email below.
 

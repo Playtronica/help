@@ -70,7 +70,6 @@ Marshmellow is a USB MIDI host. It does not pass audio.
 | **Form factor** | Credit-card-sized PCB with gold pads | Long PCB, 16 pin row + ground | Black PCB, 2 contact sockets, light sensor | Round disc with central encoder | Flat plate with buttons and LEDs |
 | **Web settings page** | [touchme](https://settings.playtronica.com/#/touchme) | [playtron](https://settings.playtronica.com/#/playtron) | [biotron](https://settings.playtronica.com/#/biotron) | [orbita](https://settings.playtronica.com/#/orbita) | No |
 | **Firmware updatable** | Yes (BOOT pin + .uf2) | Yes | Yes | Yes | Yes |
-| **Price (from)** | €92.93 | €101.64 | €110.00 | €494.76 | TBA — coming soon |
 | **Deep dive** | [Open](/devices/touchme-advanced/) | [Open](/devices/playtron-advanced/) | [Open](/devices/biotron-advanced/) | [Open](/devices/orbita-advanced/) | [Open](/devices/scales/) |
 
 </details>
@@ -108,13 +107,13 @@ Detailed software notes live on the dedicated pages: [Ableton](/software/ableton
 
 ## Price at a glance
 
-| Device | From | Notes |
+| Device | Price | Notes |
 |---|---|---|
-| **TouchMe** | €92.93 | White (default) or limited Black |
-| **Playtron** | €101.64 | White (default) or limited Black |
-| **Biotron** | €110.00 | |
-| **Orbita** | €494.76 | |
-| **Scales** | TBA | Coming soon — four colour variants |
+| **TouchMe** | [See shop](https://shop.playtronica.com) | White (default) or limited Black |
+| **Playtron** | [See shop](https://shop.playtronica.com) | White (default) or limited Black |
+| **Biotron** | [See shop](https://shop.playtronica.com) | |
+| **Orbita** | [See shop](https://shop.playtronica.com) | |
+| **Scales** | [See shop](https://shop.playtronica.com/products/scales) | On sale |
 
 Prices are live at [shop.playtronica.com](https://shop.playtronica.com) and shown in EUR. Conversion to USD happens at checkout for non-EU buyers. See [Pricing and discounts](/orders/pricing-and-discounts/) for codes and bundles.
 
@@ -141,7 +140,7 @@ Write to **support@playtronica.com** with the subject `Which device should I buy
 
 ## Ask the community
 
-> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) has 4,400 members and is the fastest source of creative and technical help. Search the group's history first. If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
+> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) is the fastest source of creative and technical help. Search the group's history first. If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
 
 ## Still stuck
 

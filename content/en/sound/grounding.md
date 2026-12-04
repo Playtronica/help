@@ -133,7 +133,7 @@ TouchMe is meant to need **both** pads at once. If a single hand on one pad alre
 
 ## Is the current safe
 
-Yes. Playtron and TouchMe run on USB low voltage, and the current that passes through your hand is far below anything you can feel. You cannot get a shock from these devices.
+Yes. Playtron and TouchMe run on USB low voltage, and the current that passes through your hand is far below anything you can feel. Power them only from USB, never from mains, and see [Safety](/professionals/safety/) for the full guidance.
 
 > ⚠️ **Never clip a Playtronica device to anything connected to the mains**, to a wall socket, or to an appliance that is plugged in. Play passive objects only: fruit, plants, water, metal, skin, foil.
 
@@ -149,7 +149,7 @@ Yes. Playtron and TouchMe run on USB low voltage, and the current that passes th
 
 ## Ask the community
 
-> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) has 4,400 members and is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
+> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
 
 ## Still stuck
 

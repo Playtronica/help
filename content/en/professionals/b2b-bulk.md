@@ -23,7 +23,7 @@ Schools, museums, festivals, studios — we work with institutional buyers every
 
 ## What we can put together for you
 
-- Bulk pricing on orders of 5 units or more.
+- Bulk pricing for larger orders — ask [collaboration@playtronica.com](mailto:collaboration@playtronica.com).
 - A proper VAT invoice and purchase order for your accounting team.
 - EU tax-exempt purchases for registered EU VAT businesses.
 - A short consultation on which devices fit what you are planning.
@@ -47,7 +47,7 @@ We reply within **2 business days** with a quote and answers to anything that is
 
 ## Ask the community
 
-> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) has 4,400 members and is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
+> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
 
 ## Still stuck
 

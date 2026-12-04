@@ -44,7 +44,7 @@ Für Menschen, die die Musik hören, die in Obst, Pflanzen und den Menschen, die
 
 ## Fragen Sie die Community
 
-> 🤝 **Andere Playtronica-Nutzer hatten dieses Problem wahrscheinlich schon.** Die [Playtronica Friends Facebook-Gruppe](https://www.facebook.com/groups/playtronica) hat 4.400 Mitglieder und ist die schnellste Quelle für kreative und technische Hilfe. Durchsuchen Sie zuerst den Verlauf der Gruppe (verwenden Sie die Lupe oben — versuchen Sie `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi` oder was auch immer zu Ihrem Problem passt). Wenn Ihre Frage noch nicht beantwortet ist, stellen Sie eine neue mit einem `[Device]`-Präfix im Titel. Auf [der Community-Seite](/site/community/) erfahren Sie, was Sie dort fragen und was Sie stattdessen per E-Mail klären sollten.
+> 🤝 **Andere Playtronica-Nutzer hatten dieses Problem wahrscheinlich schon.** Die [Playtronica Friends Facebook-Gruppe](https://www.facebook.com/groups/playtronica) ist die schnellste Quelle für kreative und technische Hilfe. Durchsuchen Sie zuerst den Verlauf der Gruppe (verwenden Sie die Lupe oben — versuchen Sie `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi` oder was auch immer zu Ihrem Problem passt). Wenn Ihre Frage noch nicht beantwortet ist, stellen Sie eine neue mit einem `[Device]`-Präfix im Titel. Auf [der Community-Seite](/site/community/) erfahren Sie, was Sie dort fragen und was Sie stattdessen per E-Mail klären sollten.
 
 ## Immer noch nicht weiter
 

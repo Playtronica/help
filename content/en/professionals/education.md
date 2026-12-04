@@ -31,7 +31,7 @@ Playtronica began in workshops. The first session was a music teacher letting ch
 
 ## Safety
 
-All Playtronica devices run on **5 V USB power** — the same voltage as a phone charger. The electrical currents involved are far below any threshold of harm. Playtronica devices have been used safely in classrooms with children from age 4 for more than 10 years.
+All Playtronica devices run on **5 V USB power** — the same voltage as a phone charger. The electrical currents involved are very small. Children should play under adult supervision; see [Safety](/professionals/safety/) for the full guidance.
 
 > ⚠️ **Pacemakers and other implanted medical devices.** These devices pass a small current through the body, and electromagnetic signals can interfere with implanted medical devices. Students or visitors with pacemakers or similar implants should not use Playtronica devices. See [Safety and health information](/professionals/safety/) for the full rules.
 
@@ -41,8 +41,8 @@ Schools and educational institutions qualify for volume pricing and a formal pur
 
 ## Ask the community
 
-> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) has 4,400 members and is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
+> 🤝 **Other Playtronica users have probably hit this before.** The [Playtronica Friends Facebook group](https://www.facebook.com/groups/playtronica) is the fastest source of creative and technical help. Search the group's history first (use the magnifying glass at the top — try `playtron mobile no sound`, `all leds lit`, `touchme biotron no sound`, `koala sampler midi`, or whatever fits your problem). If your question is not already answered, post a new one with a `[Device]` prefix in the title. See [the community page](/site/community/) for what to ask there and what to email instead.
 
 ## Still stuck
 
-[Email manirko@playtronica.com](mailto:manirko@playtronica.com) with the subject `Education — [your school]` and tell us about your programme. We reply within 2 business days.
+[Email collaboration@playtronica.com](mailto:collaboration@playtronica.com) with the subject `Education — [your school]` and tell us about your programme. We reply within 2 business days.
