@@ -87,7 +87,14 @@ export const onRequest = async (context: any) => {
   const rewrittenUrl = new URL(targetPath + url.search, url.origin);
 
   // Internal fetch — URL bar stays unchanged, content comes from /education/*.
-  return context.env.ASSETS.fetch(
+  const response = await context.env.ASSETS.fetch(
     new Request(rewrittenUrl.toString(), context.request),
   );
+  // The shared sidebar links Help articles with root paths (/getting-started/…). They do not exist under
+  // /education/, so on this host they were 404s (found 06.12.2026). Send them to the same page on Help.
+  if (response.status === 404) {
+    const help = await context.env.ASSETS.fetch(new Request(new URL(url.pathname, url.origin).toString(), context.request));
+    if (help.ok) return Response.redirect(`https://help.playtronica.com${url.pathname}${url.search}`, 301);
+  }
+  return response;
 };
