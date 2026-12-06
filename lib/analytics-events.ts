@@ -1,3 +1,5 @@
+import {dispatchHelpSearchResults} from './amplitude-client.mjs';
+
 /**
  * Measurement events that are not tied to one component.
  *
@@ -56,6 +58,8 @@ export function trackSearch(term: string, resultsCount: number): void {
   const w = trackers();
   const searchTerm = safeSearchTerm(term);
   if (!w || !searchTerm) return;
+  // Amplitude sees only a length bucket and the displayed count, gated by its own controller.
+  dispatchHelpSearchResults(term.trim().length, resultsCount);
   try {
     w.gtag?.("event", "search", {
       search_term: searchTerm,

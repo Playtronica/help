@@ -13,14 +13,19 @@
  */
 
 import Script from "next/script";
+import {AmplitudeAnalytics} from "./AmplitudeAnalytics";
 
 export function Analytics() {
   const ga4 = process.env.NEXT_PUBLIC_GA4_ID;
   const clarity = process.env.NEXT_PUBLIC_CLARITY_ID;
   const cfToken = process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN;
+  // Public EU project key, the same one play/touchme/biotron ship (Andrey 06.12 «все в прод»); the env can override it.
+  const amplitude = process.env.NEXT_PUBLIC_AMPLITUDE_KEY || "66681a301ee9951093fc86f6532a2487";
+  const build = process.env.CF_PAGES_COMMIT_SHA || process.env.NEXT_PUBLIC_ANALYTICS_BUILD || "unknown";
 
   return (
     <>
+      <AmplitudeAnalytics apiKey={amplitude} build={build} />
       {/* Google Analytics 4 — funnel, source/medium, Shopify cross-domain */}
       {ga4 && (
         <>

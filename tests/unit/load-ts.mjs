@@ -1,4 +1,4 @@
-// Tiny loader for unit tests: transpile one dependency-free TypeScript module
+// Tiny loader for unit tests: transpile one TypeScript module with native .mjs dependencies
 // with the TypeScript compiler already in devDependencies and import it.
 // Keeps the repo free of a test framework — tests run on `node --test`.
 import fs from "node:fs";
@@ -16,6 +16,9 @@ export async function loadTs(relPath) {
   });
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "help-unit-"));
   const file = path.join(dir, path.basename(relPath).replace(/\.ts$/, ".mjs"));
-  fs.writeFileSync(file, outputText);
+  // The temporary module keeps relative .mjs imports anchored to the real source.
+  const js = outputText.replace(/(\bfrom\s*)(['"])(\.[^'"]+\.mjs)\2/g,
+    (_match, prefix, _quote, specifier) => prefix + JSON.stringify(pathToFileURL(path.resolve(ROOT, path.dirname(relPath), specifier)).href));
+  fs.writeFileSync(file, js);
   return import(pathToFileURL(file).href);
 }

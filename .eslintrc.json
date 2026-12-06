@@ -6,6 +6,7 @@
     "@typescript-eslint/ban-ts-comment": "off"
   },
   "ignorePatterns": [
+    "lib/*.d.mts",
     "node_modules/",
     ".next/",
     "out/",

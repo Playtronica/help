@@ -178,3 +178,20 @@ The hardware itself is dreamed up and assembled by [Andrey Manirko](https://play
 ---
 
 *Last meaningful update: 2026-05-20. See [CHANGELOG.md](CHANGELOG.md) for the version history.*
+
+## Amplitude candidate (not deployed)
+
+`NEXT_PUBLIC_AMPLITUDE_KEY` enables the optional consent control for the existing Playtronica EU project. Reuse its public browser key, not a server credential. Missing/invalid key leaves the adapter and its UI off. `CF_PAGES_COMMIT_SHA` (or `NEXT_PUBLIC_ANALYTICS_BUILD`) supplies the revision; unknown stays explicit.
+
+No SDK loads and no Amplitude event is recorded until the visitor chooses Allow. The browser-local `playtronica:analytics-consent:v1` choice uses the apps' `yes`/`no` contract. Revocation opts the isolated instance out, resets its identity, and clears only this project's `AMP_` local storage; a later opt-in creates a fresh isolated instance. Blocked storage keeps the current page choice in memory only. Existing GA4/Clarity configuration is unchanged; this control is explicitly Amplitude-only.
+
+Help and Education use the same code. `functions/_middleware.ts` internally rewrites the Education hostname to `/education/*`; analytics records the actual browser hostname/path and `site=education` for that hostname. Metadata: `site`, `host`, `environment`, `build`, `schema_version=1`, `event_origin=browser_sdk`.
+
+The adapter records explicit Page Viewed and selected Shop/App/Contact Link Clicked events. No raw text, search terms, form inputs, mailto address, or click autocapture. URLs use the shared app sanitizer and omit hashes, identity handoff, auth/checkout identifiers and unapproved query fields. Incoming identity overrides are removed before SDK initialization; this adapter does not create Help→shop ID handoffs. Clicks/thanks-page visits are not successful forms, downloads, resolved support cases, or paid B2B orders. Integrate such outcomes only at a verified successful API response.
+
+Browser SDK2.52.0 is pinned, EU only, remote config/diagnostics/autocapture/replay disabled, identity local to the hostname. The SDK is a named instance, independent from any pre-existing global default instance. The normalizer is copied from the apps' `core/analytics.mjs` as one contract, not independently redesigned.
+
+Run `node --test tests/amplitude-client.test.mjs`, then the normal build/Help checks in an isolated checkout with dependencies. Local adapter tests are not a production ingestion or full browser verification. Deploy/main/master and existing form handlers are untouched.
+
+
+Amplitude search metadata (candidate): the existing SearchBar debounce/dedupe/stale-result guard calls trackSearch after its returned results. The Amplitude-only bridge passes no search term: only query_length_bucket (2-5/6-15/16-60/61+) and displayed_results (0..8), result_limit=8, safe page_path and the common context. The count is capped displayed hits, not the engine total or proof that an article solved the task. Before Allow, during SDK startup, after revoke or dispose it is dropped rather than queued. Existing GA4/Clarity behavior is unchanged. Education form submit/thank-you visits are not labelled as delivered/qualified leads.
