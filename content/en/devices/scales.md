@@ -34,16 +34,16 @@ Five modes use the same gesture in different ways — a chord, an arpeggio, a dr
 
 The current mode is shown by the row of five LEDs. The yellow LED is the active mode. Long-press the **+** button to cycle.
 
-### Mode 1 — Hold 🟡⚪⚪⚪⚪
-
-- Short-press **+** to add a note to the held chord. Up to 127 notes.
-- Notes are saved when you switch modes. They play again when you return to Mode 1.
-
-### Mode 2 — Arpeggio ⚪🟡⚪⚪⚪
+### Mode 1 — Arpeggio 🟡⚪⚪⚪⚪
 
 - Short-press **+** to add a note to the sequence.
 - The sequence must start with a note. Lift the object off the plate to add a rest.
 - The sequence is shared with Mode 5 (BPM).
+
+### Mode 2 — Hold ⚪🟡⚪⚪⚪
+
+- Short-press **+** to add a note to the held chord. Up to 127 notes.
+- Notes are saved when you switch modes. They play again when you return to Mode 2.
 
 ### Mode 3 — Pitch ⚪⚪🟡⚪⚪
 
@@ -57,7 +57,7 @@ The current mode is shown by the row of five LEDs. The yellow LED is the active 
 
 ### Mode 5 — BPM ⚪⚪⚪⚪🟡
 
-- Weight controls the tempo of the Mode 2 arpeggio.
+- Weight controls the tempo of the Mode 1 arpeggio.
 - Short-press **+** to lock the current BPM.
 
 ## Button reference
@@ -108,7 +108,7 @@ Open [settings.playtronica.com/#/scales](https://settings.playtronica.com/#/scal
 
 > **The pitch jumps wildly.** You are probably in Mode 4 (Sensitivity). Change the weight range to match the weight of the object on the plate.
 
-> **No tempo response in Mode 5.** Confirm that Mode 2 has notes in its sequence. Mode 5 plays back the Mode 2 sequence. An empty sequence has nothing to drive.
+> **No tempo response in Mode 5.** Confirm that Mode 1 has notes in its sequence. Mode 5 plays back the Mode 1 sequence. An empty sequence has nothing to drive.
 
 > **Notes do not save.** Long-press the **O** button to zero the plate. Most stuck states clear after a calibration.
 
