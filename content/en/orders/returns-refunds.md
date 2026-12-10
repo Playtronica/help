@@ -21,6 +21,17 @@ You have **30 days** from the delivery date to return any Playtronica device for
 
 Return shipping is paid by you, unless the device arrived defective or we sent the wrong item.
 
+## EU, EEA and UK: your right of withdrawal
+
+If you live in the EU, EEA or UK, you also have a legal right to withdraw from your order:
+
+- **14 days, no reason needed.** The 14 days start when you receive the last item of your order. You can also withdraw before delivery.
+- **How to withdraw.** Use the withdrawal button on your order page or in your customer account.
+- **Sending it back.** Send the device back within 14 days of withdrawing. You pay the direct cost of returning it.
+- **Your money.** We pay back what you paid, including standard delivery (not the extra cost of a faster option), within 14 days of your withdrawal. We may wait until we receive the device or your proof of shipment, whichever comes first.
+
+The full terms are in our [refund policy](https://shop.playtronica.com/policies/refund-policy). Nothing on this page limits your statutory rights.
+
 ## How to start a return
 
 Write to **support@playtronica.com** with the subject `Return #[your order number]`. Tell us what you are returning and why.
