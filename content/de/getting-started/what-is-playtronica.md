@@ -21,7 +21,7 @@ Es gibt fünf Geräte:
 
 - **TouchMe** — berühren Sie zwei goldene Kontaktflächen mit bloßer Haut. Töne erklingen. Das einfachste Gerät.
 - **Playtron** — klemmen Sie Krokodilklemmen an alles, was Strom leitet (Obst, Wasser, Folie, Haut). Berühren Sie den Gegenstand, um zu spielen.
-- **Biotron** — klemmen Sie die Blattkontakte an eine Zimmerpflanze. Die Pflanze spielt die Musik.
+- **Biotron** — verbinden Sie zwei Kontakte (nicht im Lieferumfang, im Biotron Starter Kit enthalten) mit einer Zimmerpflanze. Die Pflanze spielt die Musik.
 - **Orbita** — ein rundes Gerät mit Motor. Es spielt eine Schrittfolge von selbst.
 - **Scales** — legen Sie einen Gegenstand auf die Platte. Schwerere Gegenstände spielen höhere Töne.
 

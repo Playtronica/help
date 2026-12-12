@@ -23,8 +23,8 @@ emoji: 🌿
 Prefer to play in your browser? Open [Biotron online](https://biotron.playtronica.com/).
 
 <ol class="steps">
-  <li><strong>Plug both contact cables into Biotron.</strong> The two contacts come on cables with Dupont connectors — push each connector onto the <strong>CONTACT PINS</strong> marked in the board picture below. Both cables have to be connected: a single contact on its own produces no signal.</li>
-  <li><strong>Clip the two contacts to the plant.</strong> Use two separate leaves or branches. Keep the contacts apart.</li>
+  <li><strong>Connect two contacts to Biotron.</strong> Contacts are not in the Biotron box — they come with the <a href="https://shop.playtronica.com/products/biotron-starter-kit">Biotron Starter Kit</a> (patches, alligator clips and a USB-C cable). Connect them to the <strong>CONTACT PINS</strong> marked in the board picture below. Both have to be connected: a single contact on its own produces no signal.</li>
+  <li><strong>Attach the two contacts to the plant.</strong> Use two separate leaves or branches. Keep the contacts apart.</li>
   <li><strong>Connect Biotron with a USB data cable.</strong> Biotron ships without a cable. A charge-only cable powers the LEDs but carries no MIDI.</li>
   <li><strong>Open <a href="https://synth.playtronica.com">synth.playtronica.com</a> in Chrome.</strong> Allow MIDI access and choose Biotron.</li>
   <li><strong>Leave the setup untouched during startup, then play.</strong> Touch the plant or cover the light sensor. You should see MIDI activity and hear notes.</li>

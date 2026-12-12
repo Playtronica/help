@@ -37,11 +37,10 @@ You will need a computer with **Chrome** installed to use a Playtronica device i
 ## 🌿 Biotron
 
 - **Biotron device** — the main PCB with a built-in light sensor.
-- **Two contacts on cables** — for clipping to plant leaves or branches.
 - **Quick-start card.**
 - [See Biotron in the shop](https://shop.playtronica.com/products/biotron).
 
-> ℹ️ **A USB cable is not included.** You will need a USB cable that matches Biotron's port and your computer. See [Accessories](/getting-started/accessories/#cables) for the cable options.
+> ℹ️ **Contacts and a USB cable are not included.** The Biotron box has the board and a quick-start card only. To connect a plant you need two contacts (patches or alligator clips) and a USB cable: the [Biotron Starter Kit](https://shop.playtronica.com/products/biotron-starter-kit) has all of them, or see [Accessories](/getting-started/accessories/).
 
 ## 🌀 Orbita
 

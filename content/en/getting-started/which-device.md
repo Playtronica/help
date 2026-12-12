@@ -39,7 +39,7 @@ Playtronica makes five MIDI instruments and the MIDI Marshmellow USB MIDI host. 
 
 - **What it senses:** bio-electrical signals from a living plant, plus an ambient light sensor. Plant and light can use separate configurable MIDI channels; the plant plays itself while light changes shape the result.
 - **What it looks like:** a black PCB with two cable connectors for the contacts and a small light sensor on top.
-- **In the box:** Biotron and two contacts on cables. (A USB cable is not included.)
+- **In the box:** the Biotron board and a quick-start card. Contacts for the plant and a USB cable are not included — get the [Biotron Starter Kit](https://shop.playtronica.com/products/biotron-starter-kit) to have everything you need.
 - **Best for:** sound artists, therapists, and anyone who likes that plants are quietly alive. Generative music without any input from you.
 
 ## Orbita — rotating MIDI sequencer

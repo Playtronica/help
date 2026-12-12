@@ -44,8 +44,8 @@ Playtron plays through [Play](https://play.playtronica.com), Playtronica's onlin
 
 > **How it works:** Biotron measures the bio-electrical signals inside a living plant. The plant generates the music. Your job is to set up the circuit and wait for calibration.
 
-1. **Plug both contact cables into Biotron.** The two contacts come on cables with Dupont connectors — push each connector onto the contact pins on the board. Both have to be connected: a single contact on its own produces no signal.
-2. **Clip the two contacts to a houseplant.** Use different leaves or different points on the same branch. The contacts must not touch each other.
+1. **Connect two contacts to Biotron.** Contacts are not in the Biotron box — they come with the [Biotron Starter Kit](https://shop.playtronica.com/products/biotron-starter-kit) (patches, alligator clips and a USB-C cable) or as [accessories](/getting-started/accessories/). Connect both to the contact pins on the board: a single contact on its own produces no signal.
+2. **Attach the two contacts to a houseplant.** Use different leaves or different points on the same branch. The contacts must not touch each other.
 3. **Plug Biotron into your computer with a USB cable.**
 4. **Move away from the plant and wait 30 seconds.** Biotron calibrates to the plant's baseline signal during this time — standing close would interfere with the reading. You will hear two short calibration tones, and the LED will pulse slowly once it is ready.
 5. **Open a web instrument in Chrome.** Start with [dotpiano.com](https://dotpiano.com/), or use the library at [synth.playtronica.com](https://synth.playtronica.com). Click **Allow** on the MIDI permission popup.

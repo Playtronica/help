@@ -61,7 +61,7 @@ Marshmellow is a USB MIDI host. It does not pass audio.
 |---|---|---|---|---|---|
 | **What it senses** | Skin conductivity between two gold pads | Conductivity through 16 alligator clips | Bio-signals from a plant + ambient light | Coloured magnets passing under a sensor on a rotating disc | Weight on a load cell (0–3 kg) |
 | **Plays itself?** | No | No | Yes — the plant plays | Yes — the motor plays | No |
-| **Inputs** | 2 touch pads | 16 alligator-clip pins + ground | 2 contacts on cables + light sensor | 4 magnetic tracks, central encoder, side buttons | 1 weight plate + 3 buttons |
+| **Inputs** | 2 touch pads | 16 alligator-clip pins + ground | 2 contact pins + light sensor | 4 magnetic tracks, central encoder, side buttons | 1 weight plate + 3 buttons |
 | **Polyphony** | Up to 12 notes | Up to 16 simultaneous notes | 2 channels (plant + light) | Up to 4 tracks of mono | 1 note at a time (5 modes) |
 | **Output** | USB MIDI (class-compliant) | USB MIDI | USB MIDI | USB MIDI + 5-pin MIDI DIN | USB MIDI |
 | **Power** | USB | USB | USB | USB | USB |
@@ -80,7 +80,7 @@ Marshmellow is a USB MIDI host. It does not pass audio.
 |---|---|---|
 | **TouchMe** | USB-C to A, 1 m | Nothing else — the device is the instrument |
 | **Playtron** | USB-C to A, 1 m | 20 alligator-clip cables |
-| **Biotron** | **Not included** — buy a [USB-C cable](https://shop.playtronica.com/products/usb-c-cable-1m) if you do not have one | 2 contacts on cables |
+| **Biotron** | **Not included** — buy a [USB-C cable](https://shop.playtronica.com/products/usb-c-cable-1m) if you do not have one | Board only. Contacts are **not included** — get the [Biotron Starter Kit](https://shop.playtronica.com/products/biotron-starter-kit) |
 | **Orbita** | USB-C to A, 1 m | A set of coloured magnets |
 | **Scales** | **Not included** — buy a [USB-C cable](https://shop.playtronica.com/products/usb-c-cable-1m) if you do not have one | Three colour variants; the plate is the instrument |
 
