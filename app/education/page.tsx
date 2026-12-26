@@ -154,7 +154,7 @@ const FAQ = [
   },
   {
     q: "What happens if a device breaks in the first month?",
-    a: "Free replacement. Our institutional warranty is 1 year US/JP, 2 years EU/UK — extended beyond the consumer 30-day window. We ship replacements within 3 business days of confirmation.",
+    a: "Free replacement. Our institutional warranty is 1 year US/JP, 2 years EU/UK — extended beyond the consumer 14-day return window. We ship replacements within 3 business days of confirmation.",
   },
   {
     q: "What if I'm not a music teacher?",

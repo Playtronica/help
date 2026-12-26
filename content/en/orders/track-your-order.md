@@ -61,7 +61,7 @@ If the package has already shipped, some carriers allow rerouting mid-transit. E
 ## Related pages
 
 - [Shipping and delivery](/orders/shipping-delivery/) — origin warehouses, transit times by region, customs.
-- [Returns and refunds](/orders/returns-refunds/) — 30-day window, how to start a return, when the refund arrives.
+- [Returns and refunds](/orders/returns-refunds/) — 14-day window, how to start a return, when the refund arrives.
 - [Warranty and repairs](/orders/warranty-repair/) — what's covered, how to claim.
 
 ## Ask the community

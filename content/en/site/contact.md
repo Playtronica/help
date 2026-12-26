@@ -31,7 +31,7 @@ Email is the right channel for every situation. Pick the topic below — each li
 
 ### ↩️ Return or refund
 
-[support@playtronica.com](mailto:support@playtronica.com?subject=Return%20%23%5Byour%20order%20number%5D) — we send the right return address within 1 business day. 30-day return window, full guide [here](/orders/returns-refunds/).
+[support@playtronica.com](mailto:support@playtronica.com?subject=Return%20%23%5Byour%20order%20number%5D) — we send the right return address within 1 business day. 14-day return window, full guide [here](/orders/returns-refunds/).
 
 ### 🧾 Invoice or VAT receipt
 

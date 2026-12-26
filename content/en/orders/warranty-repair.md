@@ -40,7 +40,7 @@ The legal warranty period has ended, or the damage is not covered by warranty. W
 
 ## Related pages
 
-- [Returns and refunds](/orders/returns-refunds/) — 30-day return window, separate from the warranty path.
+- [Returns and refunds](/orders/returns-refunds/) — 14-day return window, separate from the warranty path.
 - [Firmware reset](/troubleshooting/firmware-reset/) — many "the device is broken" cases are resolved by a firmware reflash.
 - [Won't connect](/troubleshooting/wont-connect/) — connection problems that look like hardware faults but are not.
 
