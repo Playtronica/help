@@ -64,7 +64,6 @@ Prefer to play in your browser? Open [TouchMe online](https://touchme.playtronic
 
 - TouchMe device
 - USB cable
-- 2 alligator clips — for connecting to objects beyond your skin
 - Storage envelope
 
 ## Update the firmware
@@ -106,7 +105,7 @@ Steps:
 
 ## Works great with TouchMe
 
-TouchMe ships with a USB cable and two alligator clips. These open up new ways to play.
+TouchMe ships with a USB cable. These add-ons open up new ways to play.
 
 - **[Patches for skin and plants](https://shop.playtronica.com/products/patches-for-skin-and-plants)** — stick-on electrodes so you can play through your body without holding the pads. Ideal for the two-person demo and for performances. From €16.
 - **[Orbita + TouchMe bundle](https://shop.playtronica.com/products/orbita-touchme-bundle)** — Orbita's rotating sequencer drives the rhythm while TouchMe plays the touch. Limited-edition black TouchMe included. €506.

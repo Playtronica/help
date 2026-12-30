@@ -38,7 +38,7 @@ The courier (FedEx, UPS, DHL, or your national post) will contact you — usuall
 - A deadline to pay (often 5–10 days)
 - Instructions on how to pay
 
-**Act on that notice quickly.** If the deadline passes, the carrier may return the parcel to us or, in some cases, dispose of it. Once returned, we can reship or refund — but it adds weeks.
+**Act on that notice quickly.** If the deadline passes, the carrier may return the parcel to us or, in some cases, dispose of it. Once returned, support will look into your case and suggest options — but it adds weeks.
 
 If you haven't received a notice but tracking shows your parcel is "on hold" or "pending clearance", contact the carrier directly using your tracking number. Don't wait for us to do it — the carrier communicates with the recipient, not the sender.
 

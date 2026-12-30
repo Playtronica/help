@@ -119,7 +119,7 @@ measurement of plant physiology.
 
 <details>
 <summary>Firmware update or recovery is needed</summary>
-<p>Try the normal Update Firmware button first. If the <code>RPI-RP2</code> drive does not appear, do not probe contacts. Open the <a href="/troubleshooting/firmware-reset/">revision-safe recovery guide</a> and send support a clear photo of both sides of your board.</p>
+<p>Try the normal Update Firmware button on <a href="https://biotron.playtronica.com/">biotron.playtronica.com</a> first. If the <code>RPI-RP2</code> drive does not appear, do not probe contacts. Open the <a href="/troubleshooting/firmware-reset/">revision-safe recovery guide</a> and send support a clear photo of both sides of your board.</p>
 </details>
 
 ## Still stuck

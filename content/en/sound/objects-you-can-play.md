@@ -50,7 +50,7 @@ TouchMe's two pads are the input. Anything you can hold against one pad while yo
 - **Flowers and damp plants** — TouchMe's own product description names "flowers" specifically. Hold the stem of a wet flower against one pad while you hold the other pad.
 - **Wet leaves** — pressed against the pad with bare skin between you and the leaf.
 
-TouchMe ships with **2 alligator clips** so you can extend either pad to a clipped object, the way Playtron works on a smaller scale.
+With an alligator clip you can extend either TouchMe pad to an object, the way Playtron works on a smaller scale.
 
 ## Biotron — picking the right plant
 
