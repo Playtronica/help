@@ -37,15 +37,15 @@ Settings or Windows can still see the device.
 <ol class="steps">
   <li><strong>Close every DAW and MIDI app.</strong></li>
   <li><strong>Connect one device directly with a USB data cable.</strong></li>
-  <li><strong>Open the correct Settings page in desktop Chrome or Edge:</strong> <a href="https://settings.playtronica.com/#/touchme">TouchMe</a>, <a href="https://settings.playtronica.com/#/playtron">Playtron</a>, or <a href="https://settings.playtronica.com/#/biotron">Biotron</a>.</li>
-  <li><strong>Select Update Firmware</strong> and follow the on-screen steps. Do not disconnect during a file copy.</li>
+  <li><strong>Open the correct page in desktop Chrome or Edge:</strong> Settings for <a href="https://settings.playtronica.com/#/touchme">TouchMe</a> or <a href="https://settings.playtronica.com/#/playtron">Playtron</a>; for Biotron, <a href="https://biotron.playtronica.com/">biotron.playtronica.com</a>.</li>
+  <li><strong>Select Update Firmware</strong> and follow the on-screen steps. Do not disconnect during a file copy. On Biotron, the first update from the factory firmware resets the settings to factory values — note any you changed and set them again afterwards.</li>
   <li><strong>Wait for the automatic restart.</strong> Success means the drive disappears and the device returns as MIDI.</li>
 </ol>
 
 ## If RPI-RP2 is already visible
 
 The device is in update mode. Use only the firmware file supplied by the
-Settings flow or Playtronica support for your exact device. Copy it to
+update page or Playtronica support for your exact device. Copy it to
 `RPI-RP2`, wait for the copy to finish, and let the device restart.
 
 Do not copy a TouchMe, Playtron, Orbita, or generic Pico file onto Biotron.
